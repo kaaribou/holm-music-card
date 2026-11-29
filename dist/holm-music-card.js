@@ -18,6 +18,11 @@
   const LANG_NAMES = { fr: "Français", en: "English", de: "Deutsch", es: "Español", it: "Italiano", nl: "Nederlands", pt: "Português", pl: "Polski" };
   const LOCALES = { fr: "fr-FR", en: "en-GB", de: "de-DE", es: "es-ES", it: "it-IT", nl: "nl-NL", pt: "pt-PT", pl: "pl-PL" };
   const I18N = {
+    "Pendant la saisie": ["While typing", "Während der Eingabe", "Mientras se escribe", "Durante la digitazione", "Tijdens het typen", "Durante a escrita", "Podczas pisania"],
+    "Sur Entrée ou le bouton Rechercher": ["On Enter or the Search button", "Mit Enter oder der Schaltfläche Suchen", "Con Intro o el botón Buscar", "Con Invio o il pulsante Cerca", "Met Enter of de knop Zoeken", "Com Enter ou o botão Pesquisar", "Po Enterze lub przycisku Szukaj"],
+    "Lancement de la recherche": ["Start the search", "Suche starten", "Inicio de la búsqueda", "Avvio della ricerca", "Zoekopdracht starten", "Início da pesquisa", "Uruchamianie wyszukiwania"],
+    "« Sur Entrée » n'interroge Music Assistant (et Spotify…) qu'une fois la saisie terminée : utile si un service limite le nombre de requêtes.": ["“On Enter” only queries Music Assistant (and Spotify…) once you have finished typing: useful if a service limits the number of requests.", "„Mit Enter“ fragt Music Assistant (und Spotify…) erst nach Abschluss der Eingabe ab: nützlich, wenn ein Dienst die Anzahl der Anfragen begrenzt.", "«Con Intro» solo consulta Music Assistant (y Spotify…) al terminar de escribir: útil si un servicio limita el número de solicitudes.", "«Con Invio» interroga Music Assistant (e Spotify…) solo a digitazione finita: utile se un servizio limita il numero di richieste.", "„Met Enter” vraagt Music Assistant (en Spotify…) pas na het typen op: handig als een dienst het aantal verzoeken beperkt.", "«Com Enter» só consulta o Music Assistant (e o Spotify…) depois de terminar de escrever: útil se um serviço limita o número de pedidos.", "„Po Enterze” odpytuje Music Assistant (i Spotify…) dopiero po zakończeniu pisania: przydatne, gdy usługa ogranicza liczbę zapytań."],
+    "Rechercher": ["Search", "Suchen", "Buscar", "Cerca", "Zoeken", "Pesquisar", "Szukaj"],
     "Automatique (profil)": ["Automatic (profile)", "Automatisch (Profil)", "Automático (perfil)", "Automatica (profilo)", "Automatisch (profiel)", "Automático (perfil)", "Automatycznie (profil)"],
     "Langue": ["Language", "Sprache", "Idioma", "Lingua", "Taal", "Idioma", "Język"],
     "Titre": ["Title", "Titel", "Título", "Titolo", "Titel", "Título", "Tytuł"],
@@ -206,7 +211,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.3.1";
+  const VERSION = "1.4.0";
   const TYPES = {
     home: { label: _("Accueil"), icon: "mdi:home-variant-outline" },
     playlist: { label: _("Playlists"), icon: "mdi:playlist-music" },
@@ -222,7 +227,7 @@
     name: _("Nom (A→Z)"), name_desc: _("Nom (Z→A)"), timestamp_added_desc: _("Ajout récent"), last_played_desc: _("Écouté récemment"),
     play_count_desc: _("Les plus écoutés"), year_desc: _("Année"), random: _("Aléatoire"),
   };
-  const DEFAULTS = { mode: "full", start_tab: "now", artwork: "square", dynamic_color: true, accent: "#26c6da", height: 640, library_types: DEFAULT_TYPES, show_players: true, mini_prev: true, mini_volume: true };
+  const DEFAULTS = { mode: "full", start_tab: "now", artwork: "square", dynamic_color: true, accent: "#26c6da", height: 640, library_types: DEFAULT_TYPES, search_mode: "auto", show_players: true, mini_prev: true, mini_volume: true };
   const G = (window.__holmMusic = window.__holmMusic || { conns: {}, colors: {} });
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1074,7 +1079,8 @@
     _libHead() {
       const L = this._lib;
       return `<div class="lhead">
-        <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="lq" type="search" placeholder="${L.global ? _("Rechercher partout (tous les services)") : _("Rechercher dans la bibliothèque")}" value="${esc(L.q)}">
+        <div class="search"><ha-icon icon="mdi:magnify"></ha-icon><input id="lq" type="search" placeholder="${L.global ? _("Rechercher partout (tous les services)") : _("Rechercher dans la bibliothèque")}" value="${esc(L.q)}" enterkeyhint="search">
+          ${this._config.search_mode === "manual" ? `<button class="go" data-l="go" title="${_("Rechercher")}"><ha-icon icon="mdi:arrow-right-circle"></ha-icon></button>` : ""}
           <button class="gl${L.global ? " act" : ""}" data-l="global" title="${_("Rechercher aussi sur les services de streaming")}"><ha-icon icon="mdi:earth"></ha-icon></button></div>
         <div class="chips">${this._types().map((t) => `<button class="chip${L.type === t ? " on" : ""}" data-type="${t}"><ha-icon icon="${TYPES[t].icon}"></ha-icon>${_(TYPES[t].label)}</button>`).join("")}</div>
         ${L.type !== "home" && !(L.q && L.global) ? `<div class="filters"><button class="chip sm${L.fav ? " on" : ""}" data-l="fav"><ha-icon icon="mdi:heart"></ha-icon>${_("Favoris")}</button>
@@ -1135,6 +1141,7 @@
           haptic();
           if (l.dataset.l === "fav") { L.fav = !L.fav; return this._loadLib(); }
           if (l.dataset.l === "global") { L.global = !L.global; this._renderLib(); if (L.q) this._loadLib(); return; }
+          if (l.dataset.l === "go") { const q = p.querySelector("#lq"); return this._search(q ? q.value : L.q); }
           if (l.dataset.l === "more") return this._loadLib(true);
           if (l.dataset.l === "back") { L.stack.pop(); return L.stack.length ? this._renderDetail() : this._renderLib(); }
         }
@@ -1158,11 +1165,27 @@
         // le texte est lu tout de suite : après coup, e.target pointe sur la carte (shadow DOM), plus sur le champ
         const v = e.target.value.trim();
         clearTimeout(this._qT2);
-        this._qT2 = setTimeout(() => { this._lib.q = v; this._lib.stack = []; this._loadLib(); }, 450);
+        if (!v) return this._search("");   // champ vidé : retour à la bibliothèque tout de suite
+        if (this._config.search_mode === "manual") return;   // recherche seulement sur Entrée ou le bouton (#6)
+        // pendant la saisie : on attend une pause et au moins 2 caractères, pour ne pas solliciter les services à chaque lettre (#6)
+        if (v.length < 2) return;
+        this._qT2 = setTimeout(() => this._search(v), 700);
+      });
+      p.addEventListener("keydown", (e) => {
+        if (e.target.id !== "lq" || e.key !== "Enter") return;
+        e.preventDefault();
+        clearTimeout(this._qT2);
+        this._search(e.target.value);
+        e.target.blur();   // ferme le clavier sur mobile
       });
       p.addEventListener("change", (e) => {
         if (e.target.id === "lsort") { this._lib.sort = e.target.value; this._loadLib(); }
       });
+    }
+    _search(q) {
+      const v = String(q || "").trim();
+      if (v === this._lib.q) return;   // même texte que la recherche déjà lancée : pas de nouvel appel
+      this._lib.q = v; this._lib.stack = []; this._loadLib();
     }
     async _openDetail(it) {
       const L = this._lib;
@@ -1499,6 +1522,8 @@
       .search { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 6px 0 12px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.07); }
       .search:focus-within { border-color: color-mix(in srgb, var(--acc) 60%, transparent); }
       .search ha-icon { color: rgba(230,240,245,.55); --mdc-icon-size: 20px; }
+      .search .go { flex: 0 0 auto; width: 34px; height: 34px; border: 0; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--acc) 22%, transparent); color: var(--acc); cursor: pointer; }
+      .search .go ha-icon { color: inherit; --mdc-icon-size: 22px; }
       .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: #fff; font: inherit; font-size: 14px; }
       .gl { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; color: rgba(230,240,245,.5); }
       .gl.act { color: var(--acc); background: color-mix(in srgb, var(--acc) 18%, transparent); }
@@ -1708,6 +1733,7 @@
         ] },
         { type: "expandable", name: "", title: _("Bibliothèque et enceintes"), icon: "mdi:bookshelf", schema: [
           { name: "library_types", selector: { select: { multiple: true, mode: "list", options: Object.entries(TYPES).map(([k, v]) => ({ value: k, label: v.label })) } } },
+          { name: "search_mode", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: _("Pendant la saisie") }, { value: "manual", label: _("Sur Entrée ou le bouton Rechercher") }] } } },
           { name: "show_players", selector: { boolean: {} } },
           { name: "players", selector: { entity: { multiple: true, filter: { domain: "media_player", integration: "music_assistant" } } } },
         ] },
@@ -1722,7 +1748,7 @@
       const L = {
         language: _("Langue"), entity: _("Lecteur Music Assistant"), mode: _("Présentation"), artwork: _("Style de pochette"), start_tab: _("Onglet d'ouverture"),
         dynamic_color: _("Couleurs tirées de la pochette"), accent: _("Couleur d'accent (par défaut)"), height: _("Hauteur de la carte"),
-        library_types: _("Rubriques de la bibliothèque"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
+        library_types: _("Rubriques de la bibliothèque"), search_mode: _("Lancement de la recherche"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
         ma_url: _("Adresse de Music Assistant (ex. http://192.168.1.10:8095)"), ma_token: _("Jeton d'accès Music Assistant"),
         ma_image_url: _("Adresse HTTPS des images Music Assistant (facultatif)"),
         mini_prev: _("Bouton Précédent"), mini_volume: _("Réglage du volume"),
@@ -1732,6 +1758,7 @@
         ma_token: _("Music Assistant → Paramètres → Profil → Jetons d'accès (serveur séparé uniquement)."),
         ma_image_url: _("Inutile avec l'add-on Music Assistant (les pochettes passent automatiquement par Home Assistant). Sinon : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur."),
         players: _("Laissez vide pour proposer toutes les enceintes Music Assistant."),
+        search_mode: _("« Sur Entrée » n'interroge Music Assistant (et Spotify…) qu'une fois la saisie terminée : utile si un service limite le nombre de requêtes."),
       };
       f.schema = locSchema([langField(), ...f.schema]);
       f.computeLabel = (s) => (L[s.name] ? _(L[s.name]) : s.name);

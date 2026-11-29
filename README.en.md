@@ -38,7 +38,12 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.3.1
+### 🆕 What's new in 1.4.0
+
+- 🔎 **Search when you choose** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)): new **Start the search** option (`search_mode`). *On Enter or the Search button* (`manual`) only queries Music Assistant once you have finished typing, ideal if Spotify or another service makes you wait ("rate limit"). *While typing* (default) now waits for a real pause and at least 2 letters, and never runs the same search twice. See [Search](#search).
+- Card update only: refresh your browser (Ctrl+F5).
+
+### What's new in 1.3.1
 
 - 🔎 **Library search works again** ([#5](https://github.com/kaaribou/holm-music-card/issues/5)): the text typed in the search box wasn't passed to Music Assistant, so nothing happened. It now is, in the library as well as with the globe (search all services).
 - 🧹 **No more duplicates** in search results when several services return the same item.
@@ -99,6 +104,28 @@ Add the **HOLM Music** card from the card picker, choose your player: done. Ever
 | `players` | Players offered (empty = all Music Assistant ones) | all |
 | `ma_url` / `ma_token` | Separate Music Assistant server only (not needed with the add-on) | — |
 | `ma_image_url` | HTTPS address of the images, if Music Assistant is not the add-on (see [Artwork](#artwork)) | — |
+| `search_mode` | Start the search: `auto` (while typing) or `manual` (on Enter or the Search button), see [Search](#search) | `auto` |
+
+---
+
+## Search
+
+![Manual search, with the Search button](docs/images/recherche-manuelle.png)
+
+In the **Library** tab, the top field searches your library; the **globe** 🌐 on the right extends the search to all your streaming services (Spotify, Deezer, Qobuz, TuneIn…).
+
+**Start the search** (`search_mode`), in the editor (*Library and speakers* section):
+
+- **While typing** (`auto`, default): the search starts on its own when you pause for about 0.7 s, from 2 letters. **Enter** starts it right away.
+- **On Enter or the Search button** (`manual`): nothing is sent while you type; the search starts when you press **Enter** (or the *Search* key of the mobile keyboard) or the **arrow button** shown in the field. One single request per search: choose it if Spotify or another service makes you wait ("rate limit").
+
+In both cases the same search is never run twice in a row, and clearing the field goes straight back to the library.
+
+```yaml
+type: custom:holm-music-card
+entity: media_player.living_room
+search_mode: manual
+```
 
 ---
 
@@ -168,7 +195,8 @@ players: [media_player.living_room, media_player.kitchen, media_player.office]
 |---|---|
 | No player offered in the editor | The **Music Assistant** integration must be installed in Home Assistant; only its players are offered. |
 | The queue only shows 2 tracks | With the add-on: reload the page. Separate server: enter the Music Assistant address and token. |
-| Typing in the library search does nothing | Fixed in 1.3.1: update the card and reload the page (Ctrl + F5). |
+| Typing in the library search does nothing | Fixed in 1.3.1: update the card and reload the page (Ctrl + F5). With `search_mode: manual`, press Enter or the arrow. |
+| Spotify (or another service) makes you wait, "rate limit" in the Music Assistant logs | Set **Start the search** to *On Enter or the Search button* (`search_mode: manual`): one request per search. |
 | The library is empty | Check that Music Assistant has synced your services (in the Music Assistant interface). |
 | Favourite doesn't work | The track must come from a service that accepts favourites; with the direct connection, adding goes through Music Assistant. |
 | No artwork (empty squares) | With the add-on: reload the page. Without the add-on: set `ma_image_url` (see [Artwork](#artwork)). |

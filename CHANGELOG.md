@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+- **Lancement de la recherche** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)) : nouvelle option `search_mode` (« Lancement de la recherche » dans l'éditeur). `manual` : aucune requête pendant la saisie, recherche sur Entrée (touche *Rechercher* du clavier mobile) ou sur le nouveau bouton flèche du champ. `auto` (par défaut) : délai porté de 450 à 700 ms et 2 caractères minimum avant d'interroger Music Assistant ; Entrée lance tout de suite.
+- Une même recherche n'est plus relancée deux fois de suite ; vider le champ revient immédiatement à la bibliothèque.
+- Traductions dans les 8 langues.
+
 ## 1.3.1
 - **Recherche de la bibliothèque** : taper dans le champ ne lançait aucune recherche (#5). Le texte était lu après le délai de frappe, quand `e.target` ne désigne plus le champ mais la carte (shadow DOM), d'où une erreur silencieuse. Il est maintenant lu immédiatement.
 - Résultats de recherche sans doublons quand plusieurs fournisseurs renvoient le même élément.

@@ -36,7 +36,12 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 ![Vue mini](docs/images/mini.png)
 
 
-### 🆕 Nouveautés de la 1.3.1
+### 🆕 Nouveautés de la 1.4.0
+
+- 🔎 **Recherche au moment choisi** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)) : nouvelle option **Lancement de la recherche** (`search_mode`). *Sur Entrée ou le bouton Rechercher* (`manual`) n'interroge Music Assistant qu'une fois la saisie terminée, idéal si Spotify ou un autre service vous impose un délai (« rate limit »). *Pendant la saisie* (par défaut) attend maintenant une vraie pause et au moins 2 lettres, et ne relance jamais deux fois la même recherche. Voir [La recherche](#la-recherche).
+- Mise à jour de la carte seulement : rafraîchissez le navigateur (Ctrl+F5).
+
+### Nouveautés de la 1.3.1
 
 - 🔎 **La recherche de la bibliothèque fonctionne de nouveau** ([#5](https://github.com/kaaribou/holm-music-card/issues/5)) : le texte tapé dans le champ de recherche n'était pas transmis à Music Assistant, si bien que rien ne se passait. Il l'est maintenant, dans la bibliothèque comme avec le globe (recherche sur tous les services).
 - 🧹 **Plus de doublons** dans les résultats de recherche quand plusieurs services renvoient le même élément.
@@ -52,6 +57,7 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 - [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Configuration](#configuration)
+- [La recherche](#la-recherche)
 - [File d'attente complète (connexion directe)](#file-dattente-complète-connexion-directe)
 - [Pochettes](#pochettes)
 - [Utilisation avec HOLM Navbar Card](#utilisation-avec-holm-navbar-card)
@@ -110,6 +116,28 @@ Ajoutez la carte **HOLM Musique** depuis le sélecteur de cartes, choisissez vot
 | `players` | Lecteurs proposés (vide = tous ceux de Music Assistant) | tous |
 | `ma_url` / `ma_token` | Serveur Music Assistant séparé uniquement (inutile avec l'add-on) | — |
 | `ma_image_url` | Adresse HTTPS des images, si Music Assistant n'est pas l'add-on (voir [Pochettes](#pochettes)) | — |
+| `search_mode` | Lancement de la recherche : `auto` (pendant la saisie) ou `manual` (sur Entrée ou le bouton Rechercher), voir [La recherche](#la-recherche) | `auto` |
+
+---
+
+## La recherche
+
+![La recherche manuelle, avec le bouton Rechercher](docs/images/recherche-manuelle.png)
+
+Dans l'onglet **Bibliothèque**, le champ du haut cherche dans votre bibliothèque ; le **globe** 🌐 à droite étend la recherche à tous vos services de streaming (Spotify, Deezer, Qobuz, TuneIn…).
+
+**Lancement de la recherche** (`search_mode`), dans l'éditeur (rubrique *Bibliothèque et enceintes*) :
+
+- **Pendant la saisie** (`auto`, par défaut) : la recherche part toute seule quand vous marquez une pause d'environ 0,7 s, à partir de 2 lettres. **Entrée** la lance tout de suite.
+- **Sur Entrée ou le bouton Rechercher** (`manual`) : rien n'est envoyé pendant que vous tapez ; la recherche part quand vous appuyez sur **Entrée** (ou la touche *Rechercher* du clavier mobile) ou sur le **bouton flèche** qui apparaît dans le champ. Une seule requête par recherche : à choisir si Spotify ou un autre service vous impose des délais d'attente (« rate limit »).
+
+Dans les deux cas, la même recherche n'est jamais relancée deux fois de suite, et vider le champ revient tout de suite à la bibliothèque.
+
+```yaml
+type: custom:holm-music-card
+entity: media_player.salon
+search_mode: manual
+```
 
 ---
 
@@ -179,7 +207,8 @@ players: [media_player.salon, media_player.cuisine, media_player.bureau]
 |---|---|
 | Aucun lecteur proposé dans l'éditeur | L'intégration **Music Assistant** doit être installée dans Home Assistant ; seuls ses lecteurs sont proposés. |
 | La file ne montre que 2 titres | Avec l'add-on : rechargez la page. Serveur séparé : renseignez l'adresse et le jeton Music Assistant. |
-| Taper dans la recherche de la bibliothèque ne fait rien | Corrigé en 1.3.1 : mettez la carte à jour et rechargez la page (Ctrl + F5). |
+| Taper dans la recherche de la bibliothèque ne fait rien | Corrigé en 1.3.1 : mettez la carte à jour et rechargez la page (Ctrl + F5). Avec `search_mode: manual`, appuyez sur Entrée ou sur la flèche. |
+| Spotify (ou un autre service) fait patienter, « rate limit » dans les journaux de Music Assistant | Passez **Lancement de la recherche** sur *Sur Entrée ou le bouton Rechercher* (`search_mode: manual`) : une seule requête par recherche. |
 | La bibliothèque est vide | Vérifiez que Music Assistant a bien synchronisé vos services (dans l'interface de Music Assistant). |
 | Le favori ne fonctionne pas | Le titre doit venir d'un service qui accepte les favoris ; avec la connexion directe, l'ajout passe par Music Assistant. |
 | Pas de pochettes (carrés vides) | Avec l'add-on : rechargez la page. Sans l'add-on : renseignez `ma_image_url` (voir [Pochettes](#pochettes)). |
