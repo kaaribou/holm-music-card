@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+- **Découvrir** ([#7](https://github.com/kaaribou/holm-music-card/issues/7)) : nouvelle rubrique `discover` de la bibliothèque (ajoutée par défaut après l'accueil), qui reprend les lignes de la page Découvrir de Music Assistant (`music/recommendations`, puis `music/recommendations/items` pour chaque ligne) par la connexion directe (add-on : automatique ; sinon `ma_url` / `ma_token`). Titres des lignes de la bibliothèque traduits, sous-titres, pochettes, ouverture et lecture comme le reste de la bibliothèque ; suggestions gardées 5 minutes.
+- Option `discover_rows` (« Lignes de Découvrir » dans l'éditeur) : lignes affichées et leur ordre ; vide = celles affichées par défaut dans Music Assistant.
+- Fiches : un podcast, un album, une playlist ou un artiste d'un service hors bibliothèque s'ouvre par Music Assistant quand Home Assistant ne sait pas le parcourir (épisodes, titres ; 100 au plus).
+- Traductions dans les 8 langues.
+
 ## 1.4.0
 - **Lancement de la recherche** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)) : nouvelle option `search_mode` (« Lancement de la recherche » dans l'éditeur). `manual` : aucune requête pendant la saisie, recherche sur Entrée (touche *Rechercher* du clavier mobile) ou sur le nouveau bouton flèche du champ. `auto` (par défaut) : délai porté de 450 à 700 ms et 2 caractères minimum avant d'interroger Music Assistant ; Entrée lance tout de suite.
 - Une même recherche n'est plus relancée deux fois de suite ; vider le champ revient immédiatement à la bibliothèque.

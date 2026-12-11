@@ -20,7 +20,7 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 - ➕ **Ajouter à une playlist** le titre en cours (ou un titre de la file d'attente), en choisissant parmi vos playlists modifiables.
 - 👆 **Gestes** : glisser sur la pochette = titre suivant / précédent, double-toucher = favori ♥.
 - 📜 **File d'attente** : titre en cours et suivants, lecture d'un titre, déplacement, « lire ensuite », suppression, vider la file, **enregistrer comme playlist**.
-- 📚 **Bibliothèque** : accueil (écoutés récemment, favoris, ajouts récents), playlists, albums, artistes, titres, radios, podcasts, livres audio ; tris, filtre favoris, fiches album / artiste / playlist.
+- 📚 **Bibliothèque** : accueil (écoutés récemment, favoris, ajouts récents), **Découvrir** (les suggestions de Music Assistant), playlists, albums, artistes, titres, radios, podcasts, livres audio ; tris, filtre favoris, fiches album / artiste / playlist.
 - 🔎 **Recherche globale**, dans votre bibliothèque **et** sur vos services de streaming.
 - ▶️ **Lire maintenant, ensuite, ajouter à la file, remplacer**, ou lancer un **mode radio** (titres similaires).
 - 🔊 **Enceintes** : changer de lecteur, **transférer la lecture** d'une pièce à l'autre, **regrouper** (multiroom), volume par enceinte.
@@ -36,7 +36,13 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 ![Vue mini](docs/images/mini.png)
 
 
-### 🆕 Nouveautés de la 1.4.0
+### 🆕 Nouveautés de la 1.5.0
+
+- 🧭 **Découvrir** ([#7](https://github.com/kaaribou/holm-music-card/issues/7), merci à [@LoloHD](https://github.com/LoloHD)) : une nouvelle rubrique de la bibliothèque reprend les lignes de la page **Découvrir** de Music Assistant : écoutés récemment, albums ajoutés, playlists intelligentes, podcasts tendance… On les ouvre et on les lance comme le reste de la bibliothèque. Voir [Découvrir](#découvrir).
+- Les podcasts, albums et playlists d'un service qui ne sont pas dans votre bibliothèque s'ouvrent aussi (épisodes, titres).
+- Mise à jour de la carte seulement : rafraîchissez le navigateur (Ctrl+F5).
+
+### Nouveautés de la 1.4.0
 
 - 🔎 **Recherche au moment choisi** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)) : nouvelle option **Lancement de la recherche** (`search_mode`). *Sur Entrée ou le bouton Rechercher* (`manual`) n'interroge Music Assistant qu'une fois la saisie terminée, idéal si Spotify ou un autre service vous impose un délai (« rate limit »). *Pendant la saisie* (par défaut) attend maintenant une vraie pause et au moins 2 lettres, et ne relance jamais deux fois la même recherche. Voir [La recherche](#la-recherche).
 - Mise à jour de la carte seulement : rafraîchissez le navigateur (Ctrl+F5).
@@ -58,6 +64,7 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 - [Installation](#installation)
 - [Configuration](#configuration)
 - [La recherche](#la-recherche)
+- [Découvrir](#découvrir)
 - [File d'attente complète (connexion directe)](#file-dattente-complète-connexion-directe)
 - [Pochettes](#pochettes)
 - [Utilisation avec HOLM Navbar Card](#utilisation-avec-holm-navbar-card)
@@ -111,7 +118,8 @@ Ajoutez la carte **HOLM Musique** depuis le sélecteur de cartes, choisissez vot
 | `height` | Hauteur de la carte complète (px) | `640` |
 | `mini_prev` | Vue mini : bouton Précédent | `true` |
 | `mini_volume` | Vue mini : réglage du volume | `true` |
-| `library_types` | Rubriques de la bibliothèque : `home`, `playlist`, `album`, `artist`, `track`, `radio`, `podcast`, `audiobook` | `home, playlist, album, artist, track, radio` |
+| `library_types` | Rubriques de la bibliothèque : `home`, `discover`, `playlist`, `album`, `artist`, `track`, `radio`, `podcast`, `audiobook` | `home, discover, playlist, album, artist, track, radio` |
+| `discover_rows` | Lignes de **Découvrir**, dans l'ordre (voir [Découvrir](#découvrir)) | celles de Music Assistant |
 | `show_players` | Onglet **Enceintes** | `true` |
 | `players` | Lecteurs proposés (vide = tous ceux de Music Assistant) | tous |
 | `ma_url` / `ma_token` | Serveur Music Assistant séparé uniquement (inutile avec l'add-on) | — |
@@ -138,6 +146,46 @@ type: custom:holm-music-card
 entity: media_player.salon
 search_mode: manual
 ```
+
+---
+
+## Découvrir
+
+![La rubrique Découvrir](docs/images/decouvrir.png)
+
+Dans l'onglet **Bibliothèque**, la rubrique **Découvrir** 🧭 (juste après *Accueil*) affiche les lignes de la page **Découvrir** de Music Assistant, avec leur titre traduit :
+
+- **de votre bibliothèque** : en cours, écoutés récemment, titres et albums ajoutés récemment, artistes et albums au hasard, favoris récents, oubliés (« redécouvrez ce que vous n'avez pas écouté depuis longtemps »), les plus écoutés, jamais ou rarement écoutés… ;
+- **de vos services** : playlists intelligentes, podcasts tendance, et les suggestions de Spotify, Tidal, Qobuz, YouTube Music… selon ce que vous avez installé.
+
+Chaque ligne défile horizontalement. Un toucher ouvre l'album, la playlist, l'artiste ou le podcast (avec ses épisodes) ; le bouton ▶ sur une pochette lance la lecture tout de suite. Le champ de recherche et le globe 🌐 fonctionnent comme sur l'accueil. Les suggestions sont gardées 5 minutes : rouvrir la rubrique après ce délai les rafraîchit.
+
+**Quelles lignes ?** Par défaut, celles que Music Assistant affiche d'origine sur sa page Découvrir. Pour choisir vous-même, utilisez **Lignes de Découvrir** dans l'éditeur (rubrique *Bibliothèque et enceintes*), ou `discover_rows` en YAML, dans l'ordre voulu :
+
+```yaml
+type: custom:holm-music-card
+entity: media_player.salon
+discover_rows: [recently_played, forgotten_albums, random_albums, smart_playlists, itunes-top-podcasts]
+```
+
+| Identifiant | Ligne |
+|---|---|
+| `in_progress` | En cours (podcasts, livres audio commencés) |
+| `recently_played` | Écouté récemment |
+| `recently_added_tracks` / `recently_added_albums` | Titres / albums ajoutés récemment |
+| `random_artists` / `random_albums` | Artistes / albums au hasard |
+| `recent_favorite_tracks` | Titres ajoutés aux favoris récemment |
+| `favorite_playlists` / `favorite_radio` | Playlists / radios favorites |
+| `recent_artists` / `recent_tracks` | Artistes / titres récents |
+| `forgotten_tracks` / `forgotten_albums` / `forgotten_artists` | Titres / albums / artistes oubliés |
+| `most_played_tracks` / `most_played_albums` | Les plus écoutés |
+| `never_played_tracks` | Jamais ou rarement écoutés |
+| `smart_playlists` | Playlists intelligentes |
+| `itunes-top-podcasts` | Podcasts tendance |
+
+Les lignes d'un service ont leur propre identifiant : tapez-le dans le champ de l'éditeur.
+
+> ℹ️ Découvrir utilise la **connexion directe** à Music Assistant : automatique avec l'add-on, sinon renseignez **Serveur Music Assistant séparé** (voir ci-dessous). Sans connexion, la rubrique l'indique. Si vous l'aviez déjà réglée, ajoutez *Découvrir* dans **Rubriques de la bibliothèque** pour la voir apparaître.
 
 ---
 

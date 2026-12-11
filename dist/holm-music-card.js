@@ -4,7 +4,7 @@
  *   gestes (glisser = piste suivante / précédente, double-tap = favori), progression interactive.
  * - File d'attente : liste complète (connexion directe à Music Assistant) avec lecture, déplacement,
  *   « lire ensuite », suppression ; sinon piste en cours + suivante via Home Assistant.
- * - Bibliothèque : accueil (récents, favoris), playlists, albums, artistes, titres, radios, podcasts,
+ * - Bibliothèque : accueil (récents, favoris), Découvrir (lignes de la page Découvrir de Music Assistant), playlists, albums, artistes, titres, radios, podcasts,
  *   livres audio, recherche globale (tous les fournisseurs), fiches album / artiste / playlist,
  *   lecture immédiate, ensuite, ajout à la file, remplacement, mode radio.
  * - Enceintes : choisir le lecteur, transférer la file, regrouper (multiroom), volume par enceinte.
@@ -54,6 +54,34 @@
     "il y a {n} min": ["{n} min ago", "vor {n} Min.", "hace {n} min", "{n} min fa", "{n} min geleden", "há {n} min", "{n} min temu"],
     "il y a {n} h": ["{n} h ago", "vor {n} Std.", "hace {n} h", "{n} h fa", "{n} u geleden", "há {n} h", "{n} godz. temu"],
     "il y a {n} j": ["{n} d ago", "vor {n} T.", "hace {n} d", "{n} g fa", "{n} d geleden", "há {n} d", "{n} dni temu"],
+    "Découvrir": ["Discover", "Entdecken", "Descubrir", "Scopri", "Ontdekken", "Descobrir", "Odkrywaj"],
+    "En cours": ["In progress", "Begonnen", "En curso", "In corso", "Bezig", "Em curso", "W trakcie"],
+    "Reprendre là où vous en étiez": ["Pick up where you left off", "Dort weitermachen, wo du aufgehört hast", "Retoma donde lo dejaste", "Riprendi da dove eri rimasto", "Ga verder waar je gebleven was", "Retome onde parou", "Wróć tam, gdzie skończyłeś"],
+    "Titres ajoutés récemment": ["Recently added tracks", "Kürzlich hinzugefügte Titel", "Canciones añadidas recientemente", "Brani aggiunti di recente", "Recent toegevoegde nummers", "Faixas adicionadas recentemente", "Ostatnio dodane utwory"],
+    "Albums ajoutés récemment": ["Recently added albums", "Kürzlich hinzugefügte Alben", "Álbumes añadidos recientemente", "Album aggiunti di recente", "Recent toegevoegde albums", "Álbuns adicionados recentemente", "Ostatnio dodane albumy"],
+    "Artistes au hasard": ["Random artists", "Zufällige Künstler", "Artistas al azar", "Artisti casuali", "Willekeurige artiesten", "Artistas aleatórios", "Losowi wykonawcy"],
+    "Albums au hasard": ["Random albums", "Zufällige Alben", "Álbumes al azar", "Album casuali", "Willekeurige albums", "Álbuns aleatórios", "Losowe albumy"],
+    "Titres ajoutés aux favoris récemment": ["Recently favorited tracks", "Kürzlich favorisierte Titel", "Canciones marcadas como favoritas recientemente", "Brani aggiunti ai preferiti di recente", "Recent als favoriet gemarkeerde nummers", "Faixas favoritas recentes", "Ostatnio polubione utwory"],
+    "Radios favorites": ["Favorite radio stations", "Lieblingsradiosender", "Radios favoritas", "Radio preferite", "Favoriete radiozenders", "Rádios favoritas", "Ulubione stacje radiowe"],
+    "Artistes récents": ["Recent artists", "Kürzlich gehörte Künstler", "Artistas recientes", "Artisti recenti", "Recente artiesten", "Artistas recentes", "Ostatni wykonawcy"],
+    "Titres récents": ["Recent tracks", "Kürzlich gehörte Titel", "Canciones recientes", "Brani recenti", "Recente nummers", "Faixas recentes", "Ostatnie utwory"],
+    "Titres oubliés": ["Forgotten tracks", "Vergessene Titel", "Canciones olvidadas", "Brani dimenticati", "Vergeten nummers", "Faixas esquecidas", "Zapomniane utwory"],
+    "Albums oubliés": ["Forgotten albums", "Vergessene Alben", "Álbumes olvidados", "Album dimenticati", "Vergeten albums", "Álbuns esquecidos", "Zapomniane albumy"],
+    "Artistes oubliés": ["Forgotten artists", "Vergessene Künstler", "Artistas olvidados", "Artisti dimenticati", "Vergeten artiesten", "Artistas esquecidos", "Zapomniani wykonawcy"],
+    "Redécouvrez ce que vous n'avez pas écouté depuis longtemps": ["Rediscover what you haven't heard in a while", "Entdecke wieder, was du lange nicht gehört hast", "Redescubre lo que no escuchas desde hace tiempo", "Riscopri ciò che non ascolti da tempo", "Herontdek wat je al lang niet meer hebt gehoord", "Redescubra o que não ouve há muito tempo", "Odkryj na nowo to, czego dawno nie słuchałeś"],
+    "Titres les plus écoutés": ["Most played tracks", "Meistgehörte Titel", "Canciones más escuchadas", "Brani più ascoltati", "Meest beluisterde nummers", "Faixas mais ouvidas", "Najczęściej słuchane utwory"],
+    "Albums les plus écoutés": ["Most played albums", "Meistgehörte Alben", "Álbumes más escuchados", "Album più ascoltati", "Meest beluisterde albums", "Álbuns mais ouvidos", "Najczęściej słuchane albumy"],
+    "Jamais ou rarement écoutés": ["Never / rarely played", "Nie oder selten gehört", "Nunca o rara vez escuchados", "Mai o raramente ascoltati", "Nooit / zelden beluisterd", "Nunca ou raramente ouvidos", "Nigdy lub rzadko słuchane"],
+    "Nouveaux épisodes de podcasts": ["Newest podcast episodes", "Neueste Podcast-Folgen", "Episodios de podcast más recientes", "Ultimi episodi dei podcast", "Nieuwste podcastafleveringen", "Episódios de podcast mais recentes", "Najnowsze odcinki podcastów"],
+    "Inspiré de vos écoutes récentes": ["Inspired by recently played", "Inspiriert von kürzlich Gehörtem", "Inspirado en lo escuchado recientemente", "Ispirato agli ascolti recenti", "Geïnspireerd door recent beluisterd", "Inspirado no que ouviu recentemente", "Inspirowane ostatnio słuchanymi"],
+    "Podcasts tendance": ["Trending podcasts", "Angesagte Podcasts", "Podcasts en tendencia", "Podcast di tendenza", "Trending podcasts", "Podcasts em destaque", "Popularne podcasty"],
+    "Playlists intelligentes": ["Smart playlists", "Intelligente Playlists", "Listas inteligentes", "Playlist intelligenti", "Slimme afspeellijsten", "Playlists inteligentes", "Inteligentne playlisty"],
+    "Rien à découvrir pour l'instant": ["Nothing to discover yet", "Noch nichts zu entdecken", "Nada que descubrir por ahora", "Ancora niente da scoprire", "Nog niets te ontdekken", "Nada para descobrir por agora", "Na razie nic do odkrycia"],
+    "Écoutez de la musique : Music Assistant proposera ici ses suggestions.": ["Play some music: Music Assistant will suggest things here.", "Höre Musik: Music Assistant macht hier Vorschläge.", "Escucha música: Music Assistant hará aquí sus sugerencias.", "Ascolta musica: Music Assistant proporrà qui i suoi suggerimenti.", "Luister muziek: Music Assistant doet hier suggesties.", "Ouça música: o Music Assistant fará aqui as suas sugestões.", "Słuchaj muzyki: Music Assistant zaproponuje tu swoje sugestie."],
+    "Découvrir nécessite la connexion directe à Music Assistant": ["Discover needs the direct connection to Music Assistant", "Entdecken benötigt die direkte Verbindung zu Music Assistant", "Descubrir necesita la conexión directa a Music Assistant", "Scopri richiede la connessione diretta a Music Assistant", "Ontdekken vereist de directe verbinding met Music Assistant", "Descobrir precisa da ligação direta ao Music Assistant", "Odkrywaj wymaga bezpośredniego połączenia z Music Assistant"],
+    "Automatique avec l'add-on ; sinon renseignez « Serveur Music Assistant séparé » dans l'éditeur.": ["Automatic with the add-on; otherwise fill in \"Separate Music Assistant server\" in the editor.", "Automatisch mit dem Add-on; sonst „Separater Music-Assistant-Server“ im Editor ausfüllen.", "Automático con el complemento; si no, rellena «Servidor Music Assistant separado» en el editor.", "Automatico con l'add-on; altrimenti compila «Server Music Assistant separato» nell'editor.", "Automatisch met de add-on; vul anders „Aparte Music Assistant-server” in de editor in.", "Automático com o add-on; caso contrário, preencha «Servidor Music Assistant separado» no editor.", "Automatycznie z dodatkiem; w przeciwnym razie wypełnij „Osobny serwer Music Assistant” w edytorze."],
+    "Lignes de Découvrir (vide = celles affichées par défaut dans Music Assistant)": ["Discover rows (empty = those shown by default in Music Assistant)", "Entdecken-Zeilen (leer = die standardmäßig in Music Assistant angezeigten)", "Filas de Descubrir (vacío = las mostradas por defecto en Music Assistant)", "Righe di Scopri (vuoto = quelle mostrate per impostazione predefinita in Music Assistant)", "Ontdekken-rijen (leeg = die standaard in Music Assistant worden getoond)", "Linhas de Descobrir (vazio = as mostradas por defeito no Music Assistant)", "Wiersze Odkrywaj (puste = te wyświetlane domyślnie w Music Assistant)"],
+    "Dans l'ordre voulu. Les lignes des services (podcasts, Spotify, Tidal…) se choisissent aussi en tapant leur identifiant.": ["In the order you want. Rows from services (podcasts, Spotify, Tidal…) can also be chosen by typing their identifier.", "In der gewünschten Reihenfolge. Zeilen von Diensten (Podcasts, Spotify, Tidal…) lassen sich auch über ihre Kennung auswählen.", "En el orden que quieras. Las filas de los servicios (podcasts, Spotify, Tidal…) también se eligen escribiendo su identificador.", "Nell'ordine desiderato. Le righe dei servizi (podcast, Spotify, Tidal…) si scelgono anche digitandone l'identificativo.", "In de gewenste volgorde. Rijen van diensten (podcasts, Spotify, Tidal…) kies je ook door hun id te typen.", "Na ordem que quiser. As linhas dos serviços (podcasts, Spotify, Tidal…) também se escolhem escrevendo o seu identificador.", "W wybranej kolejności. Wiersze serwisów (podcasty, Spotify, Tidal…) można też wybrać, wpisując ich identyfikator."],
     "Accueil": ["Home", "Start", "Inicio", "Home", "Start", "Início", "Start"],
     "Playlists": ["Playlists", "Playlists", "Listas", "Playlist", "Afspeellijsten", "Playlists", "Playlisty"],
     "Albums": ["Albums", "Alben", "Álbumes", "Album", "Albums", "Álbuns", "Albumy"],
@@ -211,9 +239,10 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.4.0";
+  const VERSION = "1.5.0";
   const TYPES = {
     home: { label: _("Accueil"), icon: "mdi:home-variant-outline" },
+    discover: { label: _("Découvrir"), icon: "mdi:compass-outline" },
     playlist: { label: _("Playlists"), icon: "mdi:playlist-music" },
     album: { label: _("Albums"), icon: "mdi:album" },
     artist: { label: _("Artistes"), icon: "mdi:account-music" },
@@ -222,7 +251,18 @@
     podcast: { label: _("Podcasts"), icon: "mdi:podcast" },
     audiobook: { label: _("Livres audio"), icon: "mdi:book-music" },
   };
-  const DEFAULT_TYPES = ["home", "playlist", "album", "artist", "track", "radio"];
+  const DEFAULT_TYPES = ["home", "discover", "playlist", "album", "artist", "track", "radio"];
+  // lignes « Découvrir » de la bibliothèque Music Assistant (les lignes des services gardent leur nom)
+  const DISCOVER_ROWS = {
+    in_progress: ["En cours"], recently_played: ["Écouté récemment", "Reprendre là où vous en étiez"],
+    recently_added_tracks: ["Titres ajoutés récemment"], recently_added_albums: ["Albums ajoutés récemment"],
+    random_artists: ["Artistes au hasard"], random_albums: ["Albums au hasard"], recent_favorite_tracks: ["Titres ajoutés aux favoris récemment"],
+    favorite_playlists: ["Playlists favorites"], favorite_radio: ["Radios favorites"], recent_artists: ["Artistes récents"], recent_tracks: ["Titres récents"],
+    forgotten_tracks: ["Titres oubliés", "Redécouvrez ce que vous n'avez pas écouté depuis longtemps"], forgotten_albums: ["Albums oubliés", "Redécouvrez ce que vous n'avez pas écouté depuis longtemps"],
+    forgotten_artists: ["Artistes oubliés", "Redécouvrez ce que vous n'avez pas écouté depuis longtemps"],
+    most_played_tracks: ["Titres les plus écoutés"], most_played_albums: ["Albums les plus écoutés"], never_played_tracks: ["Jamais ou rarement écoutés"],
+    episodes_recently_added: ["Nouveaux épisodes de podcasts"], inspired_by_recently_played: ["Inspiré de vos écoutes récentes"], smart_playlists: ["Playlists intelligentes"], "itunes-top-podcasts": ["Podcasts tendance"],
+  };
   const SORTS = {
     name: _("Nom (A→Z)"), name_desc: _("Nom (Z→A)"), timestamp_added_desc: _("Ajout récent"), last_played_desc: _("Écouté récemment"),
     play_count_desc: _("Les plus écoutés"), year_desc: _("Année"), random: _("Aléatoire"),
@@ -1015,13 +1055,14 @@
     async _loadLib(more) {
       const L = this._lib;
       if (L.type === "home" && !L.q) return this._loadHome();
+      if (L.type === "discover" && !L.q) return this._loadDiscover();
       const entry = this._entry();
       if (!entry) { this._libError(_("Intégration Music Assistant introuvable pour ce lecteur.")); return; }
       if (!more) { L.items = null; L.offset = 0; L.end = false; this._renderLib(); }
       const seq = (this._libSeq = (this._libSeq || 0) + 1);
       try {
-        if (L.q && (L.global || L.type === "home")) {
-          const types = L.type === "home" ? ["artist", "album", "track", "playlist", "radio"] : [L.type];
+        if (L.q && (L.global || L.type === "home" || L.type === "discover")) {
+          const types = L.type === "home" || L.type === "discover" ? ["artist", "album", "track", "playlist", "radio"] : [L.type];
           const r = await this._svc("music_assistant", "search", { config_entry_id: entry, name: L.q, media_type: types, limit: 25 }, null, true);
           if (seq !== this._libSeq) return;
           L.results = r;
@@ -1071,6 +1112,38 @@
       L.items = [];
       this._renderLib();
     }
+    // « Découvrir » : les lignes de la page Découvrir de Music Assistant (connexion directe : add-on ou serveur séparé) (#7)
+    async _loadDiscover(force) {
+      const L = this._lib;
+      const conn = this._conn();
+      L.discErr = !conn;
+      if (!conn) { L.items = []; return this._renderLib(); }
+      if (!force && L.disc && Date.now() - (L.discAt || 0) < 300000) { L.items = []; return this._renderLib(); }
+      L.items = null; L.disc = null;
+      this._renderLib();
+      const seq = (this._libSeq = (this._libSeq || 0) + 1);
+      try {
+        const folders = (await conn.send("music/recommendations")) || [];
+        const want = Array.isArray(this._config.discover_rows) && this._config.discover_rows.length ? this._config.discover_rows.map(String) : null;
+        const rows = want
+          ? want.map((id) => folders.find((f) => f.item_id === id || `${f.provider}/${f.item_id}` === id)).filter(Boolean)
+          : folders.filter((f) => f.enabled_by_default !== false);
+        const norm = (it) => ({ ...it, image: conn.image(imgOf(it) || (it.album && imgOf(it.album)), 300) || "" });
+        const lists = await Promise.all(rows.map((f) => (f.items && f.items.length ? Promise.resolve(f.items)
+          : conn.send("music/recommendations/items", { provider: f.provider, item_id: f.item_id }).catch(() => []))));
+        if (seq !== this._libSeq) return;
+        L.disc = rows.map((f, k) => {
+          const tr = DISCOVER_ROWS[f.item_id];
+          const items = (lists[k] || []).filter((it) => it && it.uri && TYPES[it.media_type] || (it && ["episode", "podcast_episode"].includes(it.media_type) && it.uri)).slice(0, 20).map(norm);
+          return [tr ? _(tr[0]) : f.name, items, tr ? (tr[1] ? _(tr[1]) : "") : f.subtitle || ""];
+        }).filter(([, l]) => l.length);
+        L.discAt = Date.now();
+        L.items = [];
+        this._renderLib();
+      } catch (e) {
+        if (seq === this._libSeq) this._libError(e.message);
+      }
+    }
     _libError(msg) {
       const p = this.shadowRoot.getElementById("p-library");
       if (p) p.innerHTML = this._libHead() + this._empty("mdi:alert-circle-outline", _("Bibliothèque indisponible"), msg);
@@ -1083,7 +1156,7 @@
           ${this._config.search_mode === "manual" ? `<button class="go" data-l="go" title="${_("Rechercher")}"><ha-icon icon="mdi:arrow-right-circle"></ha-icon></button>` : ""}
           <button class="gl${L.global ? " act" : ""}" data-l="global" title="${_("Rechercher aussi sur les services de streaming")}"><ha-icon icon="mdi:earth"></ha-icon></button></div>
         <div class="chips">${this._types().map((t) => `<button class="chip${L.type === t ? " on" : ""}" data-type="${t}"><ha-icon icon="${TYPES[t].icon}"></ha-icon>${_(TYPES[t].label)}</button>`).join("")}</div>
-        ${L.type !== "home" && !(L.q && L.global) ? `<div class="filters"><button class="chip sm${L.fav ? " on" : ""}" data-l="fav"><ha-icon icon="mdi:heart"></ha-icon>${_("Favoris")}</button>
+        ${L.type !== "home" && L.type !== "discover" && !(L.q && L.global) ? `<div class="filters"><button class="chip sm${L.fav ? " on" : ""}" data-l="fav"><ha-icon icon="mdi:heart"></ha-icon>${_("Favoris")}</button>
           <select id="lsort"><option value="">${_("Tri par défaut")}</option>${Object.entries(SORTS).map(([k, v]) => `<option value="${k}"${L.sort === k ? " selected" : ""}>${_(v)}</option>`).join("")}</select></div>` : ""}
       </div>`;
     }
@@ -1105,12 +1178,15 @@
       let body;
       this._libList = [];
       if (L.items == null) body = this._loading();
-      else if (L.type === "home" && !L.q) {
-        body = (L.home || []).map(([title, list]) => {
+      else if (L.type === "discover" && !L.q && L.discErr) body = this._empty("mdi:compass-off-outline", _("Découvrir nécessite la connexion directe à Music Assistant"), _("Automatique avec l'add-on ; sinon renseignez « Serveur Music Assistant séparé » dans l'éditeur."));
+      else if ((L.type === "home" || L.type === "discover") && !L.q) {
+        const disc = L.type === "discover";
+        body = ((disc ? L.disc : L.home) || []).map(([title, list, sub]) => {
           const start = this._libList.length;
           this._libList.push(...list);
-          return `<div class="shelf"><h4>${title}</h4><div class="hscroll">${list.map((it, k) => this._tile(it, start + k)).join("")}</div></div>`;
-        }).join("") || this._empty("mdi:music-box-multiple-outline", _("Votre bibliothèque est vide"), _("Ajoutez des services de musique dans Music Assistant"));
+          return `<div class="shelf"><h4>${esc(title)}</h4>${sub ? `<p class="shsub">${esc(sub)}</p>` : ""}<div class="hscroll">${list.map((it, k) => this._tile(it, start + k)).join("")}</div></div>`;
+        }).join("") || (disc ? this._empty("mdi:compass-outline", _("Rien à découvrir pour l'instant"), _("Écoutez de la musique : Music Assistant proposera ici ses suggestions."))
+          : this._empty("mdi:music-box-multiple-outline", _("Votre bibliothèque est vide"), _("Ajoutez des services de musique dans Music Assistant")));
       } else if (L.results) {
         const groups = [["artists", _("Artistes")], ["albums", _("Albums")], ["tracks", _("Titres")], ["playlists", _("Playlists")], ["radio", _("Radios")], ["podcasts", _("Podcasts")], ["audiobooks", _("Livres audio")]];
         body = groups.map(([k, t]) => {
@@ -1203,7 +1279,15 @@
           expand: c.can_expand,
         }));
       } catch (e) {
-        node.error = e.message;
+        // élément d'un service hors bibliothèque (ligne Découvrir) : Home Assistant ne sait pas l'ouvrir, on demande à Music Assistant (#7)
+        const conn = it.provider && it.item_id && it.provider !== "library" && this._conn();
+        const cmd = { podcast: ["music/podcasts/podcast_episodes", { limit: 100 }], album: ["music/albums/album_tracks", {}], playlist: ["music/playlists/playlist_tracks", {}], artist: ["music/artists/artist_albums", {}] }[it.media_type];
+        if (conn && cmd) {
+          try {
+            const r = (await conn.send(cmd[0], { item_id: it.item_id, provider_instance_id_or_domain: it.provider, ...cmd[1] })) || [];
+            node.children = r.slice(0, 100).map((x) => ({ name: x.name, artist: artists(x), uri: x.uri, media_type: x.media_type, image: conn.image(imgOf(x), 300) || "", duration: x.duration }));
+          } catch (e2) { node.error = e2.message || e.message; }
+        } else node.error = e.message;
       }
       if (L.stack[L.stack.length - 1] === node) this._renderDetail();
     }
@@ -1538,6 +1622,7 @@
       .filters select option { background: #1a222c; }
       .shelf { margin-bottom: 14px; }
       .shelf h4 { margin: 4px 0 8px; font-size: 15px; font-weight: 800; }
+      .shelf .shsub { margin: -6px 0 8px; font-size: 12px; color: rgba(230,240,245,.55); }
       .hscroll { display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: 12px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .hscroll .tile { scroll-snap-align: start; }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
@@ -1733,6 +1818,7 @@
         ] },
         { type: "expandable", name: "", title: _("Bibliothèque et enceintes"), icon: "mdi:bookshelf", schema: [
           { name: "library_types", selector: { select: { multiple: true, mode: "list", options: Object.entries(TYPES).map(([k, v]) => ({ value: k, label: v.label })) } } },
+          { name: "discover_rows", selector: { select: { multiple: true, custom_value: true, reorder: true, options: Object.entries(DISCOVER_ROWS).map(([k, v]) => ({ value: k, label: _(v[0]) })) } } },
           { name: "search_mode", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: _("Pendant la saisie") }, { value: "manual", label: _("Sur Entrée ou le bouton Rechercher") }] } } },
           { name: "show_players", selector: { boolean: {} } },
           { name: "players", selector: { entity: { multiple: true, filter: { domain: "media_player", integration: "music_assistant" } } } },
@@ -1748,7 +1834,7 @@
       const L = {
         language: _("Langue"), entity: _("Lecteur Music Assistant"), mode: _("Présentation"), artwork: _("Style de pochette"), start_tab: _("Onglet d'ouverture"),
         dynamic_color: _("Couleurs tirées de la pochette"), accent: _("Couleur d'accent (par défaut)"), height: _("Hauteur de la carte"),
-        library_types: _("Rubriques de la bibliothèque"), search_mode: _("Lancement de la recherche"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
+        library_types: _("Rubriques de la bibliothèque"), discover_rows: _("Lignes de Découvrir (vide = celles affichées par défaut dans Music Assistant)"), search_mode: _("Lancement de la recherche"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
         ma_url: _("Adresse de Music Assistant (ex. http://192.168.1.10:8095)"), ma_token: _("Jeton d'accès Music Assistant"),
         ma_image_url: _("Adresse HTTPS des images Music Assistant (facultatif)"),
         mini_prev: _("Bouton Précédent"), mini_volume: _("Réglage du volume"),
@@ -1758,6 +1844,7 @@
         ma_token: _("Music Assistant → Paramètres → Profil → Jetons d'accès (serveur séparé uniquement)."),
         ma_image_url: _("Inutile avec l'add-on Music Assistant (les pochettes passent automatiquement par Home Assistant). Sinon : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur."),
         players: _("Laissez vide pour proposer toutes les enceintes Music Assistant."),
+        discover_rows: _("Dans l'ordre voulu. Les lignes des services (podcasts, Spotify, Tidal…) se choisissent aussi en tapant leur identifiant."),
         search_mode: _("« Sur Entrée » n'interroge Music Assistant (et Spotify…) qu'une fois la saisie terminée : utile si un service limite le nombre de requêtes."),
       };
       f.schema = locSchema([langField(), ...f.schema]);

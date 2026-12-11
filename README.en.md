@@ -20,7 +20,7 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 - ➕ **Add to a playlist** the current track (or a track from the queue), choosing among your editable playlists.
 - 👆 **Gestures**: swipe on the artwork = next / previous track, double-tap = favourite ♥.
 - 📜 **Queue**: current and upcoming tracks, play a track, move, “play next”, remove, clear the queue, **save as playlist**.
-- 📚 **Library**: home (recently played, favourites, recently added), playlists, albums, artists, tracks, radio, podcasts, audiobooks; sorting, favourites filter, album / artist / playlist pages.
+- 📚 **Library**: home (recently played, favourites, recently added), **Discover** (Music Assistant's suggestions), playlists, albums, artists, tracks, radio, podcasts, audiobooks; sorting, favourites filter, album / artist / playlist pages.
 - 🔎 **Global search**, in your library **and** on your streaming services.
 - ▶️ **Play now, next, add to queue, replace**, or start a **radio mode** (similar tracks).
 - 🔊 **Speakers**: switch player, **transfer playback** from one room to another, **group** (multiroom), volume per speaker.
@@ -38,7 +38,13 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.4.0
+### 🆕 What's new in 1.5.0
+
+- 🧭 **Discover** ([#7](https://github.com/kaaribou/holm-music-card/issues/7), thanks to [@LoloHD](https://github.com/LoloHD)): a new library section brings the rows of Music Assistant's **Discover** page: recently played, recently added albums, smart playlists, trending podcasts… Open and play them like the rest of the library. See [Discover](#discover).
+- Podcasts, albums and playlists from a service that aren't in your library now open too (episodes, tracks).
+- Card update only: refresh the browser (Ctrl+F5).
+
+### What's new in 1.4.0
 
 - 🔎 **Search when you choose** ([#6](https://github.com/kaaribou/holm-music-card/issues/6)): new **Start the search** option (`search_mode`). *On Enter or the Search button* (`manual`) only queries Music Assistant once you have finished typing, ideal if Spotify or another service makes you wait ("rate limit"). *While typing* (default) now waits for a real pause and at least 2 letters, and never runs the same search twice. See [Search](#search).
 - Card update only: refresh your browser (Ctrl+F5).
@@ -99,7 +105,8 @@ Add the **HOLM Music** card from the card picker, choose your player: done. Ever
 | `height` | Height of the full card (px) | `640` |
 | `mini_prev` | Mini view: Previous button | `true` |
 | `mini_volume` | Mini view: volume control | `true` |
-| `library_types` | Library sections: `home`, `playlist`, `album`, `artist`, `track`, `radio`, `podcast`, `audiobook` | `home, playlist, album, artist, track, radio` |
+| `library_types` | Library sections: `home`, `discover`, `playlist`, `album`, `artist`, `track`, `radio`, `podcast`, `audiobook` | `home, discover, playlist, album, artist, track, radio` |
+| `discover_rows` | **Discover** rows, in order (see [Discover](#discover)) | Music Assistant's |
 | `show_players` | **Speakers** tab | `true` |
 | `players` | Players offered (empty = all Music Assistant ones) | all |
 | `ma_url` / `ma_token` | Separate Music Assistant server only (not needed with the add-on) | — |
@@ -126,6 +133,46 @@ type: custom:holm-music-card
 entity: media_player.living_room
 search_mode: manual
 ```
+
+---
+
+## Discover
+
+![The Discover section](docs/images/decouvrir.png)
+
+*Screenshot in French.* In the **Library** tab, the **Discover** 🧭 section (right after *Home*) shows the rows of Music Assistant's **Discover** page, with translated titles:
+
+- **from your library**: in progress, recently played, recently added tracks and albums, random artists and albums, recent favourites, forgotten ("rediscover what you haven't heard in a while"), most played, never or rarely played…;
+- **from your services**: smart playlists, trending podcasts, and suggestions from Spotify, Tidal, Qobuz, YouTube Music… depending on what you installed.
+
+Each row scrolls horizontally. A tap opens the album, playlist, artist or podcast (with its episodes); the ▶ button on a cover plays it right away. The search field and the globe 🌐 work as on Home. Suggestions are kept for 5 minutes: reopening the section after that refreshes them.
+
+**Which rows?** By default, the ones Music Assistant shows out of the box on its Discover page. To choose yourself, use **Discover rows** in the editor (*Library and speakers* section), or `discover_rows` in YAML, in the order you want:
+
+```yaml
+type: custom:holm-music-card
+entity: media_player.living_room
+discover_rows: [recently_played, forgotten_albums, random_albums, smart_playlists, itunes-top-podcasts]
+```
+
+| Identifier | Row |
+|---|---|
+| `in_progress` | In progress (started podcasts, audiobooks) |
+| `recently_played` | Recently played |
+| `recently_added_tracks` / `recently_added_albums` | Recently added tracks / albums |
+| `random_artists` / `random_albums` | Random artists / albums |
+| `recent_favorite_tracks` | Recently favorited tracks |
+| `favorite_playlists` / `favorite_radio` | Favorite playlists / radio stations |
+| `recent_artists` / `recent_tracks` | Recent artists / tracks |
+| `forgotten_tracks` / `forgotten_albums` / `forgotten_artists` | Forgotten tracks / albums / artists |
+| `most_played_tracks` / `most_played_albums` | Most played |
+| `never_played_tracks` | Never / rarely played |
+| `smart_playlists` | Smart playlists |
+| `itunes-top-podcasts` | Trending podcasts |
+
+Rows from a service have their own identifier: type it in the editor field.
+
+> ℹ️ Discover uses the **direct connection** to Music Assistant: automatic with the add-on, otherwise fill in **Separate Music Assistant server** (see below). Without a connection, the section says so. If you had already set the library sections, add *Discover* to **Library sections** to see it.
 
 ---
 
