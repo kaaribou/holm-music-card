@@ -170,6 +170,11 @@
     "Rien ici": ["Nothing here", "Hier ist nichts", "Nada aquí", "Niente qui", "Niets hier", "Nada aqui", "Nic tu nie ma"],
     "Afficher plus": ["Show more", "Mehr anzeigen", "Mostrar más", "Mostra altro", "Meer tonen", "Mostrar mais", "Pokaż więcej"],
     "Contenu indisponible": ["Content unavailable", "Inhalt nicht verfügbar", "Contenido no disponible", "Contenuto non disponibile", "Inhoud niet beschikbaar", "Conteúdo indisponível", "Treść niedostępna"],
+    "Tout voir": ["See all", "Alle anzeigen", "Ver todo", "Vedi tutto", "Alles bekijken", "Ver tudo", "Zobacz wszystko"],
+    "{n} éléments": ["{n} items", "{n} Einträge", "{n} elementos", "{n} elementi", "{n} items", "{n} elementos", "{n} elementów"],
+    "Rangées de l'accueil et de Découvrir": ["Home and Discover rows", "Zeilen von Start und Entdecken", "Filas de Inicio y Descubrir", "Righe di Home e Scopri", "Rijen van Start en Ontdekken", "Linhas do Início e Descobrir", "Rzędy Start i Odkrywaj"],
+    "Horizontales (défilent sur le côté)": ["Horizontal (scroll sideways)", "Horizontal (seitlich scrollen)", "Horizontales (desplazamiento lateral)", "Orizzontali (scorrono di lato)", "Horizontaal (zijwaarts scrollen)", "Horizontais (deslizam para o lado)", "Poziome (przewijane w bok)"],
+    "En grille (2 lignes, puis « Tout voir »)": ["Grid (2 lines, then “See all”)", "Raster (2 Zeilen, dann „Alle anzeigen“)", "Cuadrícula (2 líneas, luego «Ver todo»)", "Griglia (2 righe, poi «Vedi tutto»)", "Raster (2 regels, dan „Alles bekijken”)", "Grelha (2 linhas, depois «Ver tudo»)", "Siatka (2 wiersze, potem „Zobacz wszystko”)"],
     "Retour": ["Back", "Zurück", "Volver", "Indietro", "Terug", "Voltar", "Wstecz"],
     "Lire": ["Play", "Abspielen", "Reproducir", "Riproduci", "Afspelen", "Reproduzir", "Odtwórz"],
     "Lecture aléatoire": ["Shuffle play", "Zufallswiedergabe", "Reproducción aleatoria", "Riproduzione casuale", "Willekeurig afspelen", "Reprodução aleatória", "Odtwarzanie losowe"],
@@ -239,7 +244,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.5.0";
+  const VERSION = "1.6.0";
   const TYPES = {
     home: { label: _("Accueil"), icon: "mdi:home-variant-outline" },
     discover: { label: _("Découvrir"), icon: "mdi:compass-outline" },
@@ -267,7 +272,7 @@
     name: _("Nom (A→Z)"), name_desc: _("Nom (Z→A)"), timestamp_added_desc: _("Ajout récent"), last_played_desc: _("Écouté récemment"),
     play_count_desc: _("Les plus écoutés"), year_desc: _("Année"), random: _("Aléatoire"),
   };
-  const DEFAULTS = { mode: "full", start_tab: "now", artwork: "square", dynamic_color: true, accent: "#26c6da", height: 640, library_types: DEFAULT_TYPES, search_mode: "auto", show_players: true, mini_prev: true, mini_volume: true };
+  const DEFAULTS = { mode: "full", start_tab: "now", artwork: "square", dynamic_color: true, accent: "#26c6da", height: 640, library_types: DEFAULT_TYPES, search_mode: "auto", shelf_layout: "row", show_players: true, mini_prev: true, mini_volume: true };
   const G = (window.__holmMusic = window.__holmMusic || { conns: {}, colors: {} });
 
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -1166,6 +1171,56 @@
       const sub = it.media_type === "album" ? `${artists(it)}${it.year ? ` · ${it.year}` : ""}` : it.media_type === "artist" ? _("Artiste") : it.media_type === "playlist" ? (it.owner || _("Playlist")) : it.media_type === "radio" ? _("Radio") : artists(it);
       return `<button class="tile${round ? " round" : ""}" data-i="${i}"><span class="cover">${img ? `<img src="${esc(img)}" loading="lazy" alt="">` : `<ha-icon icon="${(TYPES[it.media_type] || TYPES.track).icon}"></ha-icon>`}<span class="tplay" data-quick="1"><ha-icon icon="mdi:play"></ha-icon></span>${it.favorite ? `<ha-icon class="tfav" icon="mdi:heart"></ha-icon>` : ""}</span><b>${esc(it.name)}</b><small>${esc(sub)}</small></button>`;
     }
+    // #8 : une rangée (Accueil, Découvrir, résultats) : titre, flèches ‹ ›, « Tout voir », défilement horizontal ou grille
+    _shelf(title, list, start, sub) {
+      const k = this._shelves.length;
+      this._shelves.push({ title, list, sub });
+      const grid = this._config.shelf_layout === "grid";
+      const cap = grid ? Math.max(2, this._cols() * 2) : list.length;
+      const tiles = list.slice(0, cap).map((it, j) => this._tile(it, start + j)).join("");
+      const all = list.length > (grid ? cap : 4) ? `<button class="shall" data-sh="all" data-k="${k}">${_("Tout voir")}<ha-icon icon="mdi:chevron-right"></ha-icon></button>` : "";
+      const arrows = grid ? "" : `<span class="sharr"><button class="sha" data-sh="prev" title="${_("Précédent")}" aria-label="${_("Précédent")}"><ha-icon icon="mdi:chevron-left"></ha-icon></button><button class="sha" data-sh="next" title="${_("Suivant")}" aria-label="${_("Suivant")}"><ha-icon icon="mdi:chevron-right"></ha-icon></button></span>`;
+      return `<div class="shelf"><div class="shh"><h4>${esc(title)}</h4>${arrows}${all}</div>${sub ? `<p class="shsub">${esc(sub)}</p>` : ""}<div class="${grid ? "grid" : "hscroll"}">${tiles}</div></div>`;
+    }
+    _cols() {
+      const p = this.shadowRoot && this.shadowRoot.getElementById("p-library");
+      const w = (p && p.clientWidth ? p.clientWidth : 360) - 32;
+      return Math.max(2, Math.floor((w + 12) / (120 + 12)));
+    }
+    // flèches : grisées en début / fin de rangée, masquées si la rangée tient en largeur
+    _shelfArrows() {
+      const p = this.shadowRoot.getElementById("p-library"); if (!p) return;
+      p.querySelectorAll(".shelf").forEach((sh) => {
+        const sc = sh.querySelector(".hscroll"), ar = sh.querySelector(".sharr"); if (!sc || !ar) return;
+        const over = sc.scrollWidth > sc.clientWidth + 4;
+        ar.hidden = !over;
+        const [a, b] = ar.querySelectorAll("button");
+        a.disabled = sc.scrollLeft <= 2; b.disabled = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2;
+        if (!sc.dataset.w) { sc.dataset.w = "1"; sc.addEventListener("scroll", () => { cancelAnimationFrame(sc._raf); sc._raf = requestAnimationFrame(() => this._shelfArrows()); }, { passive: true }); }
+      });
+    }
+    // glisser à la souris (au doigt, le navigateur le fait déjà) ; un clic sans glisser ouvre toujours l'élément
+    _dragScroll(p) {
+      let sc = null, x0 = 0, l0 = 0, moved = false;
+      p.addEventListener("pointerdown", (e) => {
+        if (e.pointerType !== "mouse" || e.button !== 0) return;
+        sc = e.target.closest(".hscroll"); if (!sc) return;
+        x0 = e.clientX; l0 = sc.scrollLeft; moved = false;
+      });
+      window.addEventListener("pointermove", (e) => {
+        if (!sc) return;
+        const dx = e.clientX - x0;
+        if (!moved && Math.abs(dx) > 6) { moved = true; sc.classList.add("drag"); }
+        if (moved) { sc.scrollLeft = l0 - dx; e.preventDefault(); }
+      });
+      window.addEventListener("pointerup", () => {
+        if (!sc) return;
+        const s2 = sc; sc = null;
+        if (moved) { s2.classList.remove("drag"); this._noClick = Date.now(); }
+      });
+      p.addEventListener("click", (e) => { if (this._noClick && Date.now() - this._noClick < 300 && e.target.closest(".hscroll")) { e.stopPropagation(); e.preventDefault(); } }, true);
+      p.addEventListener("dragstart", (e) => { if (e.target.closest && e.target.closest(".hscroll")) e.preventDefault(); });
+    }
     _row(it, i) {
       const img = sized(it.image || (it.album && it.album.image), 96);
       return `<button class="lrow" data-i="${i}"><span class="thumb">${img ? `<img src="${esc(img)}" loading="lazy" alt="">` : `<ha-icon icon="mdi:music-note"></ha-icon>`}</span><span class="qt"><b>${esc(it.name)}</b><small>${esc([artists(it), it.album && it.album.name].filter(Boolean).join(" · "))}</small></span>${it.duration ? `<span class="qd">${fmt(it.duration)}</span>` : ""}<span class="rmore" data-quick="more"><ha-icon icon="mdi:dots-vertical"></ha-icon></span></button>`;
@@ -1177,6 +1232,7 @@
       if (L.stack.length) return this._renderDetail();
       let body;
       this._libList = [];
+      this._shelves = [];
       if (L.items == null) body = this._loading();
       else if (L.type === "discover" && !L.q && L.discErr) body = this._empty("mdi:compass-off-outline", _("Découvrir nécessite la connexion directe à Music Assistant"), _("Automatique avec l'add-on ; sinon renseignez « Serveur Music Assistant séparé » dans l'éditeur."));
       else if ((L.type === "home" || L.type === "discover") && !L.q) {
@@ -1184,7 +1240,7 @@
         body = ((disc ? L.disc : L.home) || []).map(([title, list, sub]) => {
           const start = this._libList.length;
           this._libList.push(...list);
-          return `<div class="shelf"><h4>${esc(title)}</h4>${sub ? `<p class="shsub">${esc(sub)}</p>` : ""}<div class="hscroll">${list.map((it, k) => this._tile(it, start + k)).join("")}</div></div>`;
+          return this._shelf(title, list, start, sub);
         }).join("") || (disc ? this._empty("mdi:compass-outline", _("Rien à découvrir pour l'instant"), _("Écoutez de la musique : Music Assistant proposera ici ses suggestions."))
           : this._empty("mdi:music-box-multiple-outline", _("Votre bibliothèque est vide"), _("Ajoutez des services de musique dans Music Assistant")));
       } else if (L.results) {
@@ -1194,7 +1250,7 @@
           if (!list.length) return "";
           const start = this._libList.length;
           this._libList.push(...list);
-          return k === "tracks" ? `<div class="shelf"><h4>${t}</h4>${list.slice(0, 12).map((it, j) => this._row(it, start + j)).join("")}</div>` : `<div class="shelf"><h4>${t}</h4><div class="hscroll">${list.map((it, j) => this._tile(it, start + j)).join("")}</div></div>`;
+          return k === "tracks" ? `<div class="shelf"><h4>${t}</h4>${list.slice(0, 12).map((it, j) => this._row(it, start + j)).join("")}</div>` : this._shelf(t, list, start);
         }).join("") || this._empty("mdi:magnify-close", _("Aucun résultat"), _("pour « {q} »", { q: esc(L.q) }));
       } else {
         this._libList = L.items;
@@ -1203,11 +1259,13 @@
       }
       p.innerHTML = this._libHead() + `<div class="lbody" id="lbody">${body}</div>`;
       this._bindLib();
+      requestAnimationFrame(() => this._shelfArrows());
     }
     _bindLib() {
       const p = this.shadowRoot.getElementById("p-library");
       if (!p || p.dataset.bound) return;
       p.dataset.bound = "1";
+      this._dragScroll(p);
       p.addEventListener("click", (e) => {
         const L = this._lib;
         const t = e.target.closest("[data-type]");
@@ -1220,6 +1278,19 @@
           if (l.dataset.l === "go") { const q = p.querySelector("#lq"); return this._search(q ? q.value : L.q); }
           if (l.dataset.l === "more") return this._loadLib(true);
           if (l.dataset.l === "back") { L.stack.pop(); return L.stack.length ? this._renderDetail() : this._renderLib(); }
+        }
+        const sh = e.target.closest("[data-sh]");
+        if (sh) {
+          haptic();
+          if (sh.dataset.sh === "all") {
+            const s0 = this._shelves && this._shelves[+sh.dataset.k]; if (!s0) return;
+            L.stack.push({ shelf: true, item: { name: s0.title, sub: s0.sub }, children: s0.list });
+            const pane = p.closest(".pane") || p; pane.scrollTop = 0; p.scrollTop = 0;
+            return this._renderDetail();
+          }
+          const sc = sh.closest(".shelf").querySelector(".hscroll");
+          if (sc) sc.scrollBy({ left: (sh.dataset.sh === "next" ? 1 : -1) * Math.max(140, sc.clientWidth - 60), behavior: "smooth" });
+          return;
         }
         const d = e.target.closest("[data-d]");
         if (d) return this._detailAction(d.dataset.d, d);
@@ -1293,6 +1364,12 @@
     }
     _renderDetail() {
       const p = this.shadowRoot.getElementById("p-library"), L = this._lib, node = L.stack[L.stack.length - 1], it = node.item;
+      if (node.shelf) {   // #8 : « Tout voir » d'une rangée, en grille verticale
+        p.innerHTML = `<div class="detail"><button class="back" data-l="back"><ha-icon icon="mdi:arrow-left"></ha-icon>${_("Retour")}</button>
+          <div class="shtitle"><h3>${esc(it.name)}</h3><small>${esc([it.sub, _("{n} éléments", { n: node.children.length })].filter(Boolean).join(" · "))}</small></div>
+          <div class="grid">${node.children.map((t, i) => this._tile(t, i)).join("")}</div></div>`;
+        return;
+      }
       const img = sized(it.image, 500);
       const tracks = node.children || [];
       const isArtist = it.media_type === "artist";
@@ -1625,6 +1702,15 @@
       .shelf .shsub { margin: -6px 0 8px; font-size: 12px; color: rgba(230,240,245,.55); }
       .hscroll { display: grid; grid-auto-flow: column; grid-auto-columns: 128px; gap: 12px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; scrollbar-width: none; }
       .hscroll .tile { scroll-snap-align: start; }
+      .hscroll.drag { scroll-snap-type: none; cursor: grabbing; } .hscroll.drag .tile { pointer-events: none; }
+      @media (hover: hover) and (pointer: fine) { .hscroll { cursor: grab; } }
+      .shh { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; } .shh h4 { margin: 0; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .sharr { display: flex; gap: 4px; } .sharr[hidden] { display: none; }
+      .sha { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); color: inherit; transition: background .2s, opacity .2s; }
+      .sha:hover:not(:disabled) { background: rgba(255,255,255,.16); } .sha:disabled { opacity: .3; cursor: default; } .sha ha-icon { --mdc-icon-size: 20px; }
+      .shall { display: flex; align-items: center; gap: 1px; padding: 4px 4px 4px 10px; border-radius: 14px; font-size: 12.5px; font-weight: 700; color: var(--acc, #26c6da); background: rgba(255,255,255,.06); white-space: nowrap; }
+      .shall:hover { background: rgba(255,255,255,.12); } .shall ha-icon { --mdc-icon-size: 18px; }
+      .shtitle { margin: 6px 0 14px; } .shtitle h3 { margin: 0 0 2px; font-size: 20px; font-weight: 800; } .shtitle small { color: rgba(230,240,245,.55); }
       .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
       .tile { display: flex; flex-direction: column; gap: 3px; text-align: left; min-width: 0; }
       .cover { position: relative; width: 100%; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: rgba(255,255,255,.07); display: grid; place-items: center; color: rgba(255,255,255,.35); box-shadow: 0 8px 18px rgba(0,0,0,.3); }
@@ -1819,6 +1905,7 @@
         { type: "expandable", name: "", title: _("Bibliothèque et enceintes"), icon: "mdi:bookshelf", schema: [
           { name: "library_types", selector: { select: { multiple: true, mode: "list", options: Object.entries(TYPES).map(([k, v]) => ({ value: k, label: v.label })) } } },
           { name: "discover_rows", selector: { select: { multiple: true, custom_value: true, reorder: true, options: Object.entries(DISCOVER_ROWS).map(([k, v]) => ({ value: k, label: _(v[0]) })) } } },
+          { name: "shelf_layout", selector: { select: { mode: "dropdown", options: [{ value: "row", label: _("Horizontales (défilent sur le côté)") }, { value: "grid", label: _("En grille (2 lignes, puis « Tout voir »)") }] } } },
           { name: "search_mode", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: _("Pendant la saisie") }, { value: "manual", label: _("Sur Entrée ou le bouton Rechercher") }] } } },
           { name: "show_players", selector: { boolean: {} } },
           { name: "players", selector: { entity: { multiple: true, filter: { domain: "media_player", integration: "music_assistant" } } } },
@@ -1834,7 +1921,7 @@
       const L = {
         language: _("Langue"), entity: _("Lecteur Music Assistant"), mode: _("Présentation"), artwork: _("Style de pochette"), start_tab: _("Onglet d'ouverture"),
         dynamic_color: _("Couleurs tirées de la pochette"), accent: _("Couleur d'accent (par défaut)"), height: _("Hauteur de la carte"),
-        library_types: _("Rubriques de la bibliothèque"), discover_rows: _("Lignes de Découvrir (vide = celles affichées par défaut dans Music Assistant)"), search_mode: _("Lancement de la recherche"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
+        library_types: _("Rubriques de la bibliothèque"), discover_rows: _("Lignes de Découvrir (vide = celles affichées par défaut dans Music Assistant)"), search_mode: _("Lancement de la recherche"), shelf_layout: _("Rangées de l'accueil et de Découvrir"), show_players: _("Onglet Enceintes (multiroom)"), players: _("Enceintes proposées (vide = toutes)"),
         ma_url: _("Adresse de Music Assistant (ex. http://192.168.1.10:8095)"), ma_token: _("Jeton d'accès Music Assistant"),
         ma_image_url: _("Adresse HTTPS des images Music Assistant (facultatif)"),
         mini_prev: _("Bouton Précédent"), mini_volume: _("Réglage du volume"),

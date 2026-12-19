@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.0
+- **Naviguer dans les rangées** ([#8](https://github.com/kaaribou/holm-music-card/issues/8)) de l'Accueil, de Découvrir et des résultats : flèches ‹ › (une page, grisées en début / fin, masquées si la rangée tient), glisser à la souris (un clic ouvre toujours l'élément), **« Tout voir »** qui ouvre la rangée complète en grille verticale.
+- Option `shelf_layout` (« Rangées de l'accueil et de Découvrir ») : `row` (par défaut) ou `grid` (2 lignes de pochettes par rangée, puis « Tout voir »).
+- Traductions dans les 8 langues.
+
 ## 1.5.0
 - **Découvrir** ([#7](https://github.com/kaaribou/holm-music-card/issues/7)) : nouvelle rubrique `discover` de la bibliothèque (ajoutée par défaut après l'accueil), qui reprend les lignes de la page Découvrir de Music Assistant (`music/recommendations`, puis `music/recommendations/items` pour chaque ligne) par la connexion directe (add-on : automatique ; sinon `ma_url` / `ma_token`). Titres des lignes de la bibliothèque traduits, sous-titres, pochettes, ouverture et lecture comme le reste de la bibliothèque ; suggestions gardées 5 minutes.
 - Option `discover_rows` (« Lignes de Découvrir » dans l'éditeur) : lignes affichées et leur ordre ; vide = celles affichées par défaut dans Music Assistant.

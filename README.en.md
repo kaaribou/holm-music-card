@@ -38,7 +38,11 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.5.0
+### 🆕 What's new in 1.6.0
+
+- ↔️ **Browse the rows** of Home and Discover ([#8](https://github.com/kaaribou/holm-music-card/issues/8), idea by LoloHD): small **‹ › arrows**, **mouse drag** on desktop (by finger, nothing changes), and **"See all"** to open a whole row as a vertical grid. **Rows** option (`shelf_layout: grid`) to show everything as a grid. See [Rows](#rows).
+
+### What's new in 1.5.0
 
 - 🧭 **Discover** ([#7](https://github.com/kaaribou/holm-music-card/issues/7), thanks to [@LoloHD](https://github.com/LoloHD)): a new library section brings the rows of Music Assistant's **Discover** page: recently played, recently added albums, smart playlists, trending podcasts… Open and play them like the rest of the library. See [Discover](#discover).
 - Podcasts, albums and playlists from a service that aren't in your library now open too (episodes, tracks).
@@ -111,9 +115,28 @@ Add the **HOLM Music** card from the card picker, choose your player: done. Ever
 | `players` | Players offered (empty = all Music Assistant ones) | all |
 | `ma_url` / `ma_token` | Separate Music Assistant server only (not needed with the add-on) | — |
 | `ma_image_url` | HTTPS address of the images, if Music Assistant is not the add-on (see [Artwork](#artwork)) | — |
+| `shelf_layout` | Home, Discover and search result rows: `row` (horizontal) or `grid` (2-line grid, then "See all"), see [Rows](#rows) | `row` |
 | `search_mode` | Start the search: `auto` (while typing) or `manual` (on Enter or the Search button), see [Search](#search) | `auto` |
 
 ---
+
+## Rows
+
+**Home**, **Discover** and search results are shown as rows ("Recently played", "Playlists", "Trending"…) that scroll sideways ([#8](https://github.com/kaaribou/holm-music-card/issues/8)).
+
+![Rows: arrows and "See all"](docs/images/rangees.png)
+
+- **By finger** (phone, tablet): swipe the row left or right.
+- **With a mouse** (desktop):
+  - the **‹ › arrows** next to the title move one page; they are greyed out at the start or end of the row and only appear when the row is wider than the card;
+  - you can also **grab the row** and drag it; a simple click on a cover still opens it.
+- **"See all ›"** opens the whole row **as a vertical grid**, like the Playlists view, with the number of items; **Back** returns to Home.
+
+!["See all" (left) and the grid Rows option (right)](docs/images/tout-voir-grille.png)
+
+*On the left, a row opened with "See all"; on the right, the **Rows: Grid** option: each row shows 2 lines of covers, then "See all" for the rest.*
+
+**Home and Discover rows** option (`shelf_layout`) in the editor, Library section: **Horizontal** (default) or **Grid**.
 
 ## Search
 

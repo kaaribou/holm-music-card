@@ -36,7 +36,11 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 ![Vue mini](docs/images/mini.png)
 
 
-### 🆕 Nouveautés de la 1.5.0
+### 🆕 Nouveautés de la 1.6.0
+
+- ↔️ **Naviguer dans les rangées** de l'Accueil et de Découvrir ([#8](https://github.com/kaaribou/holm-music-card/issues/8), idée de LoloHD) : petites **flèches ‹ ›**, **glisser à la souris** sur ordinateur (au doigt, rien ne change), et **« Tout voir »** pour ouvrir une rangée entière en grille verticale. Option **Rangées** (`shelf_layout: grid`) pour tout afficher en grille. Voir [Les rangées](#les-rangées).
+
+### Nouveautés de la 1.5.0
 
 - 🧭 **Découvrir** ([#7](https://github.com/kaaribou/holm-music-card/issues/7), merci à [@LoloHD](https://github.com/LoloHD)) : une nouvelle rubrique de la bibliothèque reprend les lignes de la page **Découvrir** de Music Assistant : écoutés récemment, albums ajoutés, playlists intelligentes, podcasts tendance… On les ouvre et on les lance comme le reste de la bibliothèque. Voir [Découvrir](#découvrir).
 - Les podcasts, albums et playlists d'un service qui ne sont pas dans votre bibliothèque s'ouvrent aussi (épisodes, titres).
@@ -63,6 +67,7 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 - [Prérequis](#prérequis)
 - [Installation](#installation)
 - [Configuration](#configuration)
+- [Les rangées](#les-rangées)
 - [La recherche](#la-recherche)
 - [Découvrir](#découvrir)
 - [File d'attente complète (connexion directe)](#file-dattente-complète-connexion-directe)
@@ -124,9 +129,28 @@ Ajoutez la carte **HOLM Musique** depuis le sélecteur de cartes, choisissez vot
 | `players` | Lecteurs proposés (vide = tous ceux de Music Assistant) | tous |
 | `ma_url` / `ma_token` | Serveur Music Assistant séparé uniquement (inutile avec l'add-on) | — |
 | `ma_image_url` | Adresse HTTPS des images, si Music Assistant n'est pas l'add-on (voir [Pochettes](#pochettes)) | — |
+| `shelf_layout` | Rangées de l'Accueil, de Découvrir et des résultats : `row` (horizontales) ou `grid` (grille de 2 lignes, puis « Tout voir »), voir [Les rangées](#les-rangées) | `row` |
 | `search_mode` | Lancement de la recherche : `auto` (pendant la saisie) ou `manual` (sur Entrée ou le bouton Rechercher), voir [La recherche](#la-recherche) | `auto` |
 
 ---
+
+## Les rangées
+
+L'**Accueil**, **Découvrir** et les résultats de recherche sont présentés en rangées (« Écoutés récemment », « Playlists », « En vogue »…) qui défilent sur le côté ([#8](https://github.com/kaaribou/holm-music-card/issues/8)).
+
+![Rangées : flèches et « Tout voir »](docs/images/rangees.png)
+
+- **Au doigt** (téléphone, tablette) : faites glisser la rangée vers la gauche ou la droite.
+- **À la souris** (ordinateur) :
+  - les **flèches ‹ ›** à droite du titre avancent d'une page ; elles sont grisées en début ou en fin de rangée et n'apparaissent que si la rangée dépasse la largeur de la carte ;
+  - vous pouvez aussi **attraper la rangée** et la faire glisser ; un simple clic sur une pochette l'ouvre toujours.
+- **« Tout voir ›»** ouvre la rangée complète **en grille verticale**, comme la vue Playlists, avec le nombre d'éléments ; **Retour** revient à l'accueil.
+
+![« Tout voir » (à gauche) et l'option Rangées en grille (à droite)](docs/images/tout-voir-grille.png)
+
+*À gauche, une rangée ouverte avec « Tout voir » ; à droite, l'option **Rangées : En grille** : chaque rangée montre 2 lignes de pochettes, puis « Tout voir » pour la suite.*
+
+Option **Rangées de l'accueil et de Découvrir** (`shelf_layout`) dans l'éditeur, section Bibliothèque : **Horizontales** (par défaut) ou **En grille**.
 
 ## La recherche
 
