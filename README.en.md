@@ -38,7 +38,15 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.6.1
+### 🆕 What's new in 1.7.0
+
+- 🔒 **Security and HACS compliance** (review for inclusion in HACS default):
+  - the card **no longer creates an "ingress" session** to connect to the Music Assistant add-on on its own. Everything goes through Home Assistant's **Music Assistant integration**, plus the **optional direct connection** (`ma_url` + `ma_token`) for the full queue and Discover, and `ma_image_url` for library artwork over HTTPS. See [Full queue](#full-queue-direct-connection) and [Artwork](#artwork);
+  - speaker icon and state and album year are escaped;
+  - a search like "rock & roll" displays correctly in "No results".
+- ⚠️ **With the add-on, if you used the full queue, Discover or automatic artwork**: fill in the direct connection in the editor (see below). Now playing and its artwork, the library, search, speakers and the short queue (current and next track) work with nothing to set.
+
+### What's new in 1.6.1
 
 - 🎨 **Accent colour always readable** ([#9](https://github.com/kaaribou/holm-music-card/issues/9), thanks to [@kurtenweb](https://github.com/kurtenweb)): a black, white or grey cover no longer gives an unreadable dark-grey button; the card then keeps your **accent colour**. A very dark cover gives a lightened colour, and the icon on the button (play, chips) turns **dark or white**, whichever reads best. See [Colours](#colours).
 - Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
@@ -118,8 +126,8 @@ Add the **HOLM Music** card from the card picker, choose your player: done. Ever
 | `discover_rows` | **Discover** rows, in order (see [Discover](#discover)) | Music Assistant's |
 | `show_players` | **Speakers** tab | `true` |
 | `players` | Players offered (empty = all Music Assistant ones) | all |
-| `ma_url` / `ma_token` | Separate Music Assistant server only (not needed with the add-on) | — |
-| `ma_image_url` | HTTPS address of the images, if Music Assistant is not the add-on (see [Artwork](#artwork)) | — |
+| `ma_url` / `ma_token` | Optional direct connection to Music Assistant: full queue and Discover (see [Full queue](#full-queue-direct-connection)) | — |
+| `ma_image_url` | HTTPS address of Music Assistant artwork, for the library when Home Assistant is opened over HTTPS (see [Artwork](#artwork)) | — |
 | `shelf_layout` | Home, Discover and search result rows: `row` (horizontal) or `grid` (2-line grid, then "See all"), see [Rows](#rows) | `row` |
 | `search_mode` | Start the search: `auto` (while typing) or `manual` (on Enter or the Search button), see [Search](#search) | `auto` |
 
@@ -200,16 +208,23 @@ discover_rows: [recently_played, forgotten_albums, random_albums, smart_playlist
 
 Rows from a service have their own identifier: type it in the editor field.
 
-> ℹ️ Discover uses the **direct connection** to Music Assistant: automatic with the add-on, otherwise fill in **Separate Music Assistant server** (see below). Without a connection, the section says so. If you had already set the library sections, add *Discover* to **Library sections** to see it.
+> ℹ️ Discover uses the **direct connection** to Music Assistant: fill in **Direct connection to Music Assistant** in the editor (see below). Without a connection, the section says so. If you had already set the library sections, add *Discover* to **Library sections** to see it.
 
 ---
 
 ## Full queue (direct connection)
 
-- **With the Music Assistant add-on** (Home Assistant OS / Supervised): **nothing to do**. The card connects to Music Assistant automatically **through Home Assistant**: full queue (move, play next, remove, clear, save as playlist), over HTTPS and from outside too.
-- **Separate Music Assistant server** (Docker, another machine): in **Separate Music Assistant server**, enter the server address (`http://192.168.1.10:8095`) and an **access token** created in Music Assistant. Without it, the queue shows the current and the next track.
+With nothing set, the card goes through Home Assistant's **Music Assistant integration**: the queue shows the **current and the next track**.
 
-> 🔒 The token is stored in the dashboard configuration: only fill it in on a dashboard reserved for your household. An `http://` address doesn't work if Home Assistant is opened over HTTPS.
+For the **full queue** (move, play next, remove, clear, save as playlist) and **Discover**, the card can connect directly to Music Assistant, add-on or separate server:
+
+- in the editor, open **Direct connection to Music Assistant (optional)**;
+- **Address** (`ma_url`): your Music Assistant server's, for example `http://192.168.1.10:8095`;
+- **Token** (`ma_token`): created in Music Assistant → Settings → Profile → Access tokens.
+
+> 🔒 The token is stored in the dashboard configuration: only fill it in on a dashboard reserved for your household.
+>
+> ⚠️ If Home Assistant is opened over **HTTPS** (remote access, Nabu Casa…), the browser refuses an `http://` address: you need an **HTTPS** address for Music Assistant (a reverse proxy, for example). Otherwise the card keeps the short queue.
 
 ---
 
@@ -217,8 +232,8 @@ Rows from a service have their own identifier: type it in the editor field.
 
 Music Assistant serves artwork from its own server (for example `http://192.168.1.10:8095/imageproxy/…`). A browser cannot show it when Home Assistant is opened over **HTTPS** or **from outside**.
 
-- **With the Music Assistant add-on** (Home Assistant OS / Supervised): nothing to do, the card routes images through Home Assistant automatically (add-on ingress).
-- **Separate Music Assistant server** (Docker, another machine): in **Artwork (advanced)**, enter the HTTPS address of your Music Assistant server reachable by the browser (`ma_image_url`).
+- **Artwork of the current track** (now playing, mini view, speakers): nothing to do, it goes through Home Assistant.
+- **Library, search and full-queue artwork**: it comes from the Music Assistant server. Over HTTP on the local network it shows as is. Over **HTTPS**, in **Artwork (advanced)**, enter the HTTPS address of your Music Assistant server reachable by the browser (`ma_image_url`). Artwork already served over HTTPS by the service (Spotify, fanart.tv…) always shows.
 
 ## Colours
 
@@ -288,12 +303,12 @@ players: [media_player.living_room, media_player.kitchen, media_player.office]
 | Problem | Solution |
 |---|---|
 | No player offered in the editor | The **Music Assistant** integration must be installed in Home Assistant; only its players are offered. |
-| The queue only shows 2 tracks | With the add-on: reload the page. Separate server: enter the Music Assistant address and token. |
+| The queue only shows 2 tracks | Fill in the direct connection (Music Assistant address and token); over HTTPS the address must be HTTPS. |
 | Typing in the library search does nothing | Fixed in 1.3.1: update the card and reload the page (Ctrl + F5). With `search_mode: manual`, press Enter or the arrow. |
 | Spotify (or another service) makes you wait, "rate limit" in the Music Assistant logs | Set **Start the search** to *On Enter or the Search button* (`search_mode: manual`): one request per search. |
 | The library is empty | Check that Music Assistant has synced your services (in the Music Assistant interface). |
 | Favourite doesn't work | The track must come from a service that accepts favourites; with the direct connection, adding goes through Music Assistant. |
-| No artwork (empty squares) | With the add-on: reload the page. Without the add-on: set `ma_image_url` (see [Artwork](#artwork)). |
+| No library artwork (empty squares) | Home Assistant is opened over HTTPS: set `ma_image_url` (see [Artwork](#artwork)). |
 | The card is not in my language | Set `language` in the card, or open an issue to suggest a translation. |
 | The new version doesn't show | Clear the cache (Ctrl + F5, or “Reload resources” in the mobile app). |
 

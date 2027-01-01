@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+- **Plus de session ingress** (relecture HACS, [hacs/default#16762](https://github.com/hacs/default/pull/16762)) : suppression de la création de session `supervisor/api /ingress/session`, du cookie `ingress_session`, du maintien toutes les 60 s et de la connexion WebSocket par l'ingress de l'add-on. La carte passe par l'intégration Music Assistant ; la connexion directe (`ma_url` + `ma_token`) et `ma_image_url` restent disponibles. Textes de l'éditeur et README mis à jour.
+- **Sécurité** : icône et état des enceintes, année des albums échappés.
+- **Correctif** : le terme recherché n'est plus échappé deux fois dans « Aucun résultat » (« rock &amp; roll »).
+
 ## 1.6.1
 - **Couleur d'accent lisible** ([#9](https://github.com/kaaribou/holm-music-card/issues/9)) : une pochette sans vraie couleur (noire, blanche, grise) garde la couleur d'accent de la carte au lieu d'un gris foncé ; une couleur tirée de la pochette est ramenée à une luminosité lisible sur le fond sombre (55 à 80 %).
 - **Icône adaptée au bouton** : nouvelle variable `--on-acc` (sombre `#0b1016` ou blanc, selon le meilleur contraste WCAG) pour le bouton lecture, les pastilles actives, le badge, les boutons de la mini vue et des paroles.

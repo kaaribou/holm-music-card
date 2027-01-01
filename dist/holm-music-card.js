@@ -79,7 +79,6 @@
     "Rien à découvrir pour l'instant": ["Nothing to discover yet", "Noch nichts zu entdecken", "Nada que descubrir por ahora", "Ancora niente da scoprire", "Nog niets te ontdekken", "Nada para descobrir por agora", "Na razie nic do odkrycia"],
     "Écoutez de la musique : Music Assistant proposera ici ses suggestions.": ["Play some music: Music Assistant will suggest things here.", "Höre Musik: Music Assistant macht hier Vorschläge.", "Escucha música: Music Assistant hará aquí sus sugerencias.", "Ascolta musica: Music Assistant proporrà qui i suoi suggerimenti.", "Luister muziek: Music Assistant doet hier suggesties.", "Ouça música: o Music Assistant fará aqui as suas sugestões.", "Słuchaj muzyki: Music Assistant zaproponuje tu swoje sugestie."],
     "Découvrir nécessite la connexion directe à Music Assistant": ["Discover needs the direct connection to Music Assistant", "Entdecken benötigt die direkte Verbindung zu Music Assistant", "Descubrir necesita la conexión directa a Music Assistant", "Scopri richiede la connessione diretta a Music Assistant", "Ontdekken vereist de directe verbinding met Music Assistant", "Descobrir precisa da ligação direta ao Music Assistant", "Odkrywaj wymaga bezpośredniego połączenia z Music Assistant"],
-    "Automatique avec l'add-on ; sinon renseignez « Serveur Music Assistant séparé » dans l'éditeur.": ["Automatic with the add-on; otherwise fill in \"Separate Music Assistant server\" in the editor.", "Automatisch mit dem Add-on; sonst „Separater Music-Assistant-Server“ im Editor ausfüllen.", "Automático con el complemento; si no, rellena «Servidor Music Assistant separado» en el editor.", "Automatico con l'add-on; altrimenti compila «Server Music Assistant separato» nell'editor.", "Automatisch met de add-on; vul anders „Aparte Music Assistant-server” in de editor in.", "Automático com o add-on; caso contrário, preencha «Servidor Music Assistant separado» no editor.", "Automatycznie z dodatkiem; w przeciwnym razie wypełnij „Osobny serwer Music Assistant” w edytorze."],
     "Lignes de Découvrir (vide = celles affichées par défaut dans Music Assistant)": ["Discover rows (empty = those shown by default in Music Assistant)", "Entdecken-Zeilen (leer = die standardmäßig in Music Assistant angezeigten)", "Filas de Descubrir (vacío = las mostradas por defecto en Music Assistant)", "Righe di Scopri (vuoto = quelle mostrate per impostazione predefinita in Music Assistant)", "Ontdekken-rijen (leeg = die standaard in Music Assistant worden getoond)", "Linhas de Descobrir (vazio = as mostradas por defeito no Music Assistant)", "Wiersze Odkrywaj (puste = te wyświetlane domyślnie w Music Assistant)"],
     "Dans l'ordre voulu. Les lignes des services (podcasts, Spotify, Tidal…) se choisissent aussi en tapant leur identifiant.": ["In the order you want. Rows from services (podcasts, Spotify, Tidal…) can also be chosen by typing their identifier.", "In der gewünschten Reihenfolge. Zeilen von Diensten (Podcasts, Spotify, Tidal…) lassen sich auch über ihre Kennung auswählen.", "En el orden que quieras. Las filas de los servicios (podcasts, Spotify, Tidal…) también se eligen escribiendo su identificador.", "Nell'ordine desiderato. Le righe dei servizi (podcast, Spotify, Tidal…) si scelgono anche digitandone l'identificativo.", "In de gewenste volgorde. Rijen van diensten (podcasts, Spotify, Tidal…) kies je ook door hun id te typen.", "Na ordem que quiser. As linhas dos serviços (podcasts, Spotify, Tidal…) também se escolhem escrevendo o seu identificador.", "W wybranej kolejności. Wiersze serwisów (podcasty, Spotify, Tidal…) można też wybrać, wpisując ich identyfikator."],
     "Accueil": ["Home", "Start", "Inicio", "Home", "Start", "Início", "Start"],
@@ -209,7 +208,6 @@
     "Vinyle qui tourne": ["Spinning vinyl", "Drehende Schallplatte", "Vinilo girando", "Vinile che gira", "Draaiend vinyl", "Vinil a girar", "Kręcący się winyl"],
     "Vue mini": ["Mini view", "Mini-Ansicht", "Vista mini", "Vista mini", "Miniweergave", "Vista mini", "Widok mini"],
     "Bibliothèque et enceintes": ["Library and speakers", "Bibliothek und Lautsprecher", "Biblioteca y altavoces", "Libreria e altoparlanti", "Bibliotheek en speakers", "Biblioteca e colunas", "Biblioteka i głośniki"],
-    "Serveur Music Assistant séparé (hors add-on)": ["Separate Music Assistant server (not the add-on)", "Separater Music-Assistant-Server (kein Add-on)", "Servidor de Music Assistant independiente (sin complemento)", "Server Music Assistant separato (non add-on)", "Aparte Music Assistant-server (geen add-on)", "Servidor Music Assistant separado (sem add-on)", "Osobny serwer Music Assistant (nie dodatek)"],
     "Pochettes (avancé)": ["Artwork (advanced)", "Cover (erweitert)", "Portadas (avanzado)", "Copertine (avanzato)", "Hoezen (geavanceerd)", "Capas (avançado)", "Okładki (zaawansowane)"],
     "Lecteur Music Assistant": ["Music Assistant player", "Music-Assistant-Player", "Reproductor de Music Assistant", "Lettore Music Assistant", "Music Assistant-speler", "Leitor do Music Assistant", "Odtwarzacz Music Assistant"],
     "Présentation": ["Layout", "Darstellung", "Presentación", "Presentazione", "Weergave", "Apresentação", "Układ"],
@@ -225,10 +223,12 @@
     "Jeton d'accès Music Assistant": ["Music Assistant access token", "Music-Assistant-Zugriffstoken", "Token de acceso de Music Assistant", "Token di accesso Music Assistant", "Music Assistant-toegangstoken", "Token de acesso do Music Assistant", "Token dostępu Music Assistant"],
     "Adresse HTTPS des images Music Assistant (facultatif)": ["Music Assistant images HTTPS address (optional)", "HTTPS-Adresse der Music-Assistant-Bilder (optional)", "Dirección HTTPS de las imágenes de Music Assistant (opcional)", "Indirizzo HTTPS delle immagini Music Assistant (facoltativo)", "HTTPS-adres van de Music Assistant-afbeeldingen (optioneel)", "Endereço HTTPS das imagens do Music Assistant (opcional)", "Adres HTTPS obrazów Music Assistant (opcjonalnie)"],
     "Bouton Précédent": ["Previous button", "Zurück-Taste", "Botón Anterior", "Pulsante Precedente", "Knop Vorige", "Botão Anterior", "Przycisk Poprzedni"],
+    "Renseignez « Connexion directe à Music Assistant » dans l'éditeur (adresse et jeton).": ["Fill in \"Direct connection to Music Assistant\" in the editor (address and token).", "Fülle „Direkte Verbindung zu Music Assistant“ im Editor aus (Adresse und Token).", "Rellena «Conexión directa a Music Assistant» en el editor (dirección y token).", "Compila «Connessione diretta a Music Assistant» nell'editor (indirizzo e token).", "Vul \"Directe verbinding met Music Assistant\" in de editor in (adres en token).", "Preencha «Ligação direta ao Music Assistant» no editor (endereço e token).", "Uzupełnij „Bezpośrednie połączenie z Music Assistant” w edytorze (adres i token)."],
+    "Connexion directe à Music Assistant (facultatif)": ["Direct connection to Music Assistant (optional)", "Direkte Verbindung zu Music Assistant (optional)", "Conexión directa a Music Assistant (opcional)", "Connessione diretta a Music Assistant (facoltativa)", "Directe verbinding met Music Assistant (optioneel)", "Ligação direta ao Music Assistant (opcional)", "Bezpośrednie połączenie z Music Assistant (opcjonalne)"],
+    "Pour la file d'attente complète et Découvrir : l'adresse de votre serveur Music Assistant (en HTTPS si Home Assistant est ouvert en HTTPS).": ["For the full queue and Discover: the address of your Music Assistant server (HTTPS if Home Assistant is opened over HTTPS).", "Für die vollständige Warteschlange und Entdecken: die Adresse deines Music-Assistant-Servers (HTTPS, wenn Home Assistant über HTTPS geöffnet wird).", "Para la cola completa y Descubrir: la dirección de tu servidor Music Assistant (HTTPS si Home Assistant se abre en HTTPS).", "Per la coda completa e Scopri: l'indirizzo del tuo server Music Assistant (HTTPS se Home Assistant è aperto in HTTPS).", "Voor de volledige wachtrij en Ontdekken: het adres van je Music Assistant-server (HTTPS als Home Assistant via HTTPS wordt geopend).", "Para a fila completa e Descobrir: o endereço do seu servidor Music Assistant (HTTPS se o Home Assistant for aberto em HTTPS).", "Dla pełnej kolejki i Odkrywaj: adres serwera Music Assistant (HTTPS, jeśli Home Assistant jest otwierany przez HTTPS)."],
+    "Music Assistant → Paramètres → Profil → Jetons d'accès.": ["Music Assistant → Settings → Profile → Access tokens.", "Music Assistant → Einstellungen → Profil → Zugriffstoken.", "Music Assistant → Ajustes → Perfil → Tokens de acceso.", "Music Assistant → Impostazioni → Profilo → Token di accesso.", "Music Assistant → Instellingen → Profiel → Toegangstokens.", "Music Assistant → Definições → Perfil → Tokens de acesso.", "Music Assistant → Ustawienia → Profil → Tokeny dostępu."],
+    "Pour les pochettes de la bibliothèque quand Home Assistant est ouvert en HTTPS : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur.": ["For library artwork when Home Assistant is opened over HTTPS: the HTTPS address of your Music Assistant server, reachable by the browser.", "Für Bibliothekscover, wenn Home Assistant über HTTPS geöffnet wird: die HTTPS-Adresse deines Music-Assistant-Servers, für den Browser erreichbar.", "Para las carátulas de la biblioteca cuando Home Assistant se abre en HTTPS: la dirección HTTPS de tu servidor Music Assistant, accesible desde el navegador.", "Per le copertine della libreria quando Home Assistant è aperto in HTTPS: l'indirizzo HTTPS del tuo server Music Assistant, raggiungibile dal browser.", "Voor bibliotheekhoezen als Home Assistant via HTTPS wordt geopend: het HTTPS-adres van je Music Assistant-server, bereikbaar voor de browser.", "Para as capas da biblioteca quando o Home Assistant é aberto em HTTPS: o endereço HTTPS do seu servidor Music Assistant, acessível pelo navegador.", "Dla okładek biblioteki, gdy Home Assistant jest otwierany przez HTTPS: adres HTTPS serwera Music Assistant, dostępny dla przeglądarki."],
     "Réglage du volume": ["Volume control", "Lautstärkeregler", "Control de volumen", "Regolazione del volume", "Volumeregeling", "Controlo de volume", "Regulacja głośności"],
-    "Inutile avec l'add-on Music Assistant : la carte s'y connecte automatiquement via Home Assistant. À renseigner seulement pour un serveur séparé.": ["Not needed with the Music Assistant add-on: the card connects to it automatically through Home Assistant. Only fill in for a separate server.", "Mit dem Music-Assistant-Add-on unnötig: Die Karte verbindet sich automatisch über Home Assistant. Nur für einen separaten Server ausfüllen.", "Innecesario con el complemento Music Assistant: la tarjeta se conecta automáticamente a través de Home Assistant. Solo para un servidor independiente.", "Inutile con l'add-on Music Assistant: la scheda si collega automaticamente tramite Home Assistant. Da compilare solo per un server separato.", "Niet nodig met de Music Assistant-add-on: de kaart maakt automatisch verbinding via Home Assistant. Alleen invullen voor een aparte server.", "Desnecessário com o add-on Music Assistant: o cartão liga-se automaticamente através do Home Assistant. Preencher só para um servidor separado.", "Niepotrzebne z dodatkiem Music Assistant: karta łączy się automatycznie przez Home Assistant. Wypełnij tylko dla osobnego serwera."],
-    "Music Assistant → Paramètres → Profil → Jetons d'accès (serveur séparé uniquement).": ["Music Assistant → Settings → Profile → Access tokens (separate server only).", "Music Assistant → Einstellungen → Profil → Zugriffstoken (nur separater Server).", "Music Assistant → Ajustes → Perfil → Tokens de acceso (solo servidor independiente).", "Music Assistant → Impostazioni → Profilo → Token di accesso (solo server separato).", "Music Assistant → Instellingen → Profiel → Toegangstokens (alleen aparte server).", "Music Assistant → Definições → Perfil → Tokens de acesso (só servidor separado).", "Music Assistant → Ustawienia → Profil → Tokeny dostępu (tylko osobny serwer)."],
-    "Inutile avec l'add-on Music Assistant (les pochettes passent automatiquement par Home Assistant). Sinon : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur.": ["Not needed with the Music Assistant add-on (artwork goes through Home Assistant automatically). Otherwise: the HTTPS address of your Music Assistant server, reachable by the browser.", "Mit dem Music-Assistant-Add-on unnötig (Cover laufen automatisch über Home Assistant). Sonst: die HTTPS-Adresse Ihres Music-Assistant-Servers, vom Browser erreichbar.", "Innecesario con el complemento Music Assistant (las portadas pasan automáticamente por Home Assistant). Si no: la dirección HTTPS de tu servidor Music Assistant, accesible desde el navegador.", "Inutile con l'add-on Music Assistant (le copertine passano automaticamente da Home Assistant). Altrimenti: l'indirizzo HTTPS del tuo server Music Assistant, raggiungibile dal browser.", "Niet nodig met de Music Assistant-add-on (hoezen gaan automatisch via Home Assistant). Anders: het HTTPS-adres van je Music Assistant-server, bereikbaar vanuit de browser.", "Desnecessário com o add-on Music Assistant (as capas passam automaticamente pelo Home Assistant). Senão: o endereço HTTPS do seu servidor Music Assistant, acessível pelo navegador.", "Niepotrzebne z dodatkiem Music Assistant (okładki przechodzą automatycznie przez Home Assistant). W przeciwnym razie: adres HTTPS serwera Music Assistant, dostępny z przeglądarki."],
     "Laissez vide pour proposer toutes les enceintes Music Assistant.": ["Leave empty to offer all Music Assistant speakers.", "Leer lassen, um alle Music-Assistant-Lautsprecher anzubieten.", "Déjalo vacío para proponer todos los altavoces de Music Assistant.", "Lascia vuoto per proporre tutti gli altoparlanti Music Assistant.", "Laat leeg om alle Music Assistant-speakers aan te bieden.", "Deixe vazio para propor todas as colunas do Music Assistant.", "Zostaw puste, aby proponować wszystkie głośniki Music Assistant."],
     "HOLM Musique": ["HOLM Music", "HOLM Musik", "HOLM Música", "HOLM Musica", "HOLM Muziek", "HOLM Música", "HOLM Muzyka"],
     "Lecteur Music Assistant : lecture, file d'attente, bibliothèque, recherche, multiroom et vue mini.": ["Music Assistant player: playback, queue, library, search, multiroom and mini view.", "Music-Assistant-Player: Wiedergabe, Warteschlange, Bibliothek, Suche, Multiroom und Mini-Ansicht.", "Reproductor de Music Assistant: reproducción, cola, biblioteca, búsqueda, multiroom y vista mini.", "Lettore Music Assistant: riproduzione, coda, libreria, ricerca, multiroom e vista mini.", "Music Assistant-speler: afspelen, wachtrij, bibliotheek, zoeken, multiroom en miniweergave.", "Leitor do Music Assistant: reprodução, fila, biblioteca, pesquisa, multiroom e vista mini.", "Odtwarzacz Music Assistant: odtwarzanie, kolejka, biblioteka, wyszukiwanie, multiroom i widok mini."]
@@ -244,7 +244,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.6.1";
+  const VERSION = "1.7.0";
   const TYPES = {
     home: { label: _("Accueil"), icon: "mdi:home-variant-outline" },
     discover: { label: _("Découvrir"), icon: "mdi:compass-outline" },
@@ -285,63 +285,24 @@
   // ------------------------------------------------------------------
   //  Images : les pochettes de Music Assistant pointent vers son serveur
   //  (http://ip:8095/imageproxy/...), inaccessible depuis une page HTTPS ou
-  //  depuis l'extérieur. On les fait passer par l'ingress de l'add-on
-  //  (même origine que Home Assistant), ou par une URL fournie (ma_image_url).
+  //  depuis l'extérieur. On peut les faire passer par une adresse HTTPS
+  //  fournie (ma_image_url). La pochette du titre en cours passe, elle,
+  //  par Home Assistant (entity_picture_local).
   // ------------------------------------------------------------------
-  const IMG = (G.img = G.img || { base: null, state: "idle", custom: null });
-  const ADDON_SLUGS = ["d5369777_music_assistant", "d5369777_music_assistant_beta", "local_music_assistant"];
+  const IMG = (G.img = G.img || { custom: null });
   const proxied = (url) => {
     if (!url) return "";
     let u;
     try { u = new URL(url, location.href); } catch (e) { return url; }
     const i = u.pathname.indexOf("/imageproxy");
-    if (i < 0 || u.origin === location.origin) return url;
-    const base = IMG.custom || IMG.base;
-    return base ? base + u.pathname.slice(i + 1) + u.search : url;
+    if (i < 0 || u.origin === location.origin || !IMG.custom) return url;
+    return IMG.custom + u.pathname.slice(i + 1) + u.search;
   };
   // Music Assistant n'accepte que ces tailles (0 = originale)
   const MA_SIZES = [80, 160, 256, 512, 1024];
   const snap = (n) => MA_SIZES.find((x) => x >= n) || 0;
   const sized = (url, size = 300) => (url ? proxied(String(url).replace(/([?&])size=\d+/, `$1size=${snap(size)}`)) : "");
-  const setIngressCookie = (session) => {
-    document.cookie = `ingress_session=${session};path=/api/hassio_ingress/;SameSite=Strict${location.protocol === "https:" ? ";Secure" : ""}`;
-  };
-  const initImages = async (hass, config) => {
-    if (config.ma_image_url) { IMG.custom = config.ma_image_url.replace(/\/+$/, "") + "/"; return; }
-    if (IMG.state !== "idle" || !hass || !hass.callWS) return;
-    if (!(hass.config && hass.config.components && hass.config.components.includes("hassio"))) { IMG.state = "none"; return; }
-    IMG.state = "loading";
-    const slugs = config.ma_addon ? [config.ma_addon] : ADDON_SLUGS;
-    let info = null;
-    for (const slug of slugs) {
-      try {
-        const r = await hass.callWS({ type: "supervisor/api", endpoint: `/addons/${slug}/info`, method: "get" });
-        if (r && r.ingress && r.ingress_url) { info = r; break; }
-      } catch (e) { /* suivant */ }
-    }
-    if (!info) { IMG.state = "none"; return; }
-    try {
-      const s = await hass.callWS({ type: "supervisor/api", endpoint: "/ingress/session", method: "post" });
-      if (!s || !s.session) throw new Error("no session");
-      IMG.session = s.session;
-      setIngressCookie(s.session);
-      IMG.base = info.ingress_url.replace(/\/+$/, "") + "/";
-      IMG.state = "ready";
-      IMG.hass = hass;
-      clearInterval(IMG.keep);
-      IMG.keep = setInterval(async () => {
-        try {
-          await IMG.hass.callWS({ type: "supervisor/api", endpoint: "/ingress/validate_session", method: "post", data: { session: IMG.session } });
-          setIngressCookie(IMG.session);
-        } catch (e) {
-          try { const n = await IMG.hass.callWS({ type: "supervisor/api", endpoint: "/ingress/session", method: "post" }); IMG.session = n.session; setIngressCookie(n.session); } catch (e2) { /* ignore */ }
-        }
-      }, 60000);
-      window.dispatchEvent(new CustomEvent("holm-music-images"));
-    } catch (e) {
-      IMG.state = "none";
-    }
-  };
+  const initImages = (config) => { if (config.ma_image_url) IMG.custom = String(config.ma_image_url).replace(/\/+$/, "") + "/"; };
   const artists = (it) => (it && (it.artists || []).map((a) => a.name).filter(Boolean).join(", ")) || (it && it.artist) || "";
   const haptic = (t = "light") => window.dispatchEvent(new CustomEvent("haptic", { detail: t }));
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -350,10 +311,9 @@
   //  Connexion directe (optionnelle) au serveur Music Assistant
   // ------------------------------------------------------------------
   class MaConn {
-    constructor(url, token, ingress = false) {
+    constructor(url, token) {
       this.url = url.replace(/\/+$/, "");
       this.token = token;
-      this.ingress = ingress; // via l'ingress de l'add-on : même origine, authentifié par Home Assistant
       this.pending = {};
       this.listeners = new Set();
       this.ready = null;
@@ -365,7 +325,7 @@
       this.ready = new Promise((resolve, reject) => {
         let ws;
         try {
-          ws = new WebSocket(this.ingress ? location.origin.replace(/^http/, "ws") + this.url + "/ws" : this.url.replace(/^http/, "ws") + "/ws");
+          ws = new WebSocket(this.url.replace(/^http/, "ws") + "/ws");
         } catch (e) {
           this.error = _("Adresse invalide");
           this.ready = null;
@@ -383,7 +343,6 @@
           try { m = JSON.parse(ev.data); } catch (e) { return; }
           if (m.server_id && !authed) {
             this.server = m;
-            if (this.ingress) { authed = true; this.error = null; resolve(this); return; }
             this.send("auth", { token: this.token }, true).then(() => { authed = true; this.error = null; resolve(this); }).catch((e) => fail(e.message || _("Jeton refusé")));
             return;
           }
@@ -426,13 +385,11 @@
       if (!img) return "";
       if (typeof img === "string") return sized(img, size);
       if (img.remotely_accessible && /^https:/.test(img.path)) return img.path;
-      const base = this.ingress ? this.url : (this.server && this.server.base_url) || this.url;
+      const base = (this.server && this.server.base_url) || this.url;
       if (img.proxy_id) return proxied(`${base}/imageproxy/${img.proxy_id}?size=${snap(size)}`);
       return proxied(`${base}/imageproxy?path=${encodeURIComponent(encodeURIComponent(img.path))}&provider=${encodeURIComponent(img.provider)}&size=${snap(size)}`);
     }
   }
-  // Connexion automatique par l'ingress de l'add-on (aucun réglage, fonctionne en HTTPS)
-  const ingressConn = () => (IMG.state === "ready" && IMG.base ? (G.conns.ingress = G.conns.ingress || new MaConn(IMG.base, null, true)) : null);
   const insecure = (url) => location.protocol === "https:" && /^http:/i.test(url || "");
   const imgOf = (o) => o && (o.image || (o.metadata && o.metadata.images && o.metadata.images.length && (o.metadata.images.find((i) => i.type === "thumb") || o.metadata.images[0]))) || null;
   const getConn = (url, token) => {
@@ -525,7 +482,7 @@
       this._hass = hass;
       if (!this._config) return;
       { const _l = setLang(hass, this._config); if (this._lang && _l !== this._lang && this.shadowRoot) { this._built = false; this.shadowRoot.innerHTML = ""; } this._lang = _l; }
-      if (IMG.state === "idle" || this._config.ma_image_url) initImages(hass, this._config);
+      initImages(this._config);
       if (!this._player || !hass.states[this._player]) this._player = this._config.entity || this._players()[0];
       const st = hass.states[this._player];
       const key = st && [st.state, st.last_updated, st.attributes.media_title, st.attributes.volume_level, st.attributes.is_volume_muted, st.attributes.shuffle, st.attributes.repeat, st.attributes.entity_picture_local, st.attributes.group_members && st.attributes.group_members.join()].join("|");
@@ -536,11 +493,6 @@
     }
     connectedCallback() {
       this._tick = setInterval(() => this._progress(), 1000);
-      if (!this._onImg) this._onImg = () => {
-        this._fixImages();
-        if (this._conn()) { this._listen(); if (this._tab === "queue") this._loadQueue(); }
-      };
-      window.addEventListener("holm-music-images", this._onImg);
       if (this.shadowRoot && !this._errHook) {
         this._errHook = true;
         this.shadowRoot.addEventListener("error", (e) => { const t = e.target; if (t && t.tagName === "IMG" && t.id !== "artimg") t.classList.add("broken"); }, true);
@@ -550,7 +502,6 @@
     }
     disconnectedCallback() {
       clearInterval(this._tick);
-      window.removeEventListener("holm-music-images", this._onImg);
       if (this._unlisten) this._unlisten();
       this._unlisten = null;
     }
@@ -579,7 +530,7 @@
       const c = this._config;
       if (c.ma_url && c.ma_token && !insecure(c.ma_url)) return getConn(c.ma_url, c.ma_token);
       if (G.defaultMa && !insecure(G.defaultMa.url)) return getConn(G.defaultMa.url, G.defaultMa.token);
-      return ingressConn();
+      return null;
     }
     _listen() {
       const c = this._conn();
@@ -1144,7 +1095,7 @@
       L.items = [];
       this._renderLib();
     }
-    // « Découvrir » : les lignes de la page Découvrir de Music Assistant (connexion directe : add-on ou serveur séparé) (#7)
+    // « Découvrir » : les lignes de la page Découvrir de Music Assistant (connexion directe : ma_url + ma_token) (#7)
     async _loadDiscover(force) {
       const L = this._lib;
       const conn = this._conn();
@@ -1261,7 +1212,7 @@
       this._libList = [];
       this._shelves = [];
       if (L.items == null) body = this._loading();
-      else if (L.type === "discover" && !L.q && L.discErr) body = this._empty("mdi:compass-off-outline", _("Découvrir nécessite la connexion directe à Music Assistant"), _("Automatique avec l'add-on ; sinon renseignez « Serveur Music Assistant séparé » dans l'éditeur."));
+      else if (L.type === "discover" && !L.q && L.discErr) body = this._empty("mdi:compass-off-outline", _("Découvrir nécessite la connexion directe à Music Assistant"), _("Renseignez « Connexion directe à Music Assistant » dans l'éditeur (adresse et jeton)."));
       else if ((L.type === "home" || L.type === "discover") && !L.q) {
         const disc = L.type === "discover";
         body = ((disc ? L.disc : L.home) || []).map(([title, list, sub]) => {
@@ -1278,10 +1229,10 @@
           const start = this._libList.length;
           this._libList.push(...list);
           return k === "tracks" ? `<div class="shelf"><h4>${t}</h4>${list.slice(0, 12).map((it, j) => this._row(it, start + j)).join("")}</div>` : this._shelf(t, list, start);
-        }).join("") || this._empty("mdi:magnify-close", _("Aucun résultat"), _("pour « {q} »", { q: esc(L.q) }));
+        }).join("") || this._empty("mdi:magnify-close", _("Aucun résultat"), _("pour « {q} »", { q: L.q }));
       } else {
         this._libList = L.items;
-        body = !L.items.length ? this._empty("mdi:music-off", L.fav ? _("Aucun favori") : _("Rien ici"), L.q ? _("pour « {q} »", { q: esc(L.q) }) : "") : L.type === "track" ? `<div class="rows">${L.items.map((it, i) => this._row(it, i)).join("")}</div>` : `<div class="grid">${L.items.map((it, i) => this._tile(it, i)).join("")}</div>`;
+        body = !L.items.length ? this._empty("mdi:music-off", L.fav ? _("Aucun favori") : _("Rien ici"), L.q ? _("pour « {q} »", { q: L.q }) : "") : L.type === "track" ? `<div class="rows">${L.items.map((it, i) => this._row(it, i)).join("")}</div>` : `<div class="grid">${L.items.map((it, i) => this._tile(it, i)).join("")}</div>`;
         if (!L.end && L.items.length) body += `<button class="more" data-l="more">${_("Afficher plus")}</button>`;
       }
       p.innerHTML = this._libHead() + `<div class="lbody" id="lbody">${body}</div>`;
@@ -1407,7 +1358,7 @@
       p.innerHTML = `<div class="detail">
         <button class="back" data-l="back"><ha-icon icon="mdi:arrow-left"></ha-icon>${_("Retour")}</button>
         <div class="dhead${isArtist ? " artist" : ""}"><span class="dcover">${img ? `<img src="${esc(img)}" alt="">` : `<ha-icon icon="${TYPES[it.media_type] ? TYPES[it.media_type].icon : "mdi:music"}"></ha-icon>`}</span>
-          <div class="dinfo"><small>${esc(_((TYPES[it.media_type] || {}).label || "") || "")}</small><h3>${esc(it.name)}</h3><p>${esc(isArtist ? "" : artists(it))}${it.year ? ` · ${it.year}` : ""}${node.children && !isArtist ? ` · ${tracks.length} ${_("titres")}` : ""}${total ? ` · ${fmt(total)}` : ""}</p>
+          <div class="dinfo"><small>${esc(_((TYPES[it.media_type] || {}).label || "") || "")}</small><h3>${esc(it.name)}</h3><p>${esc(isArtist ? "" : artists(it))}${it.year ? ` · ${esc(it.year)}` : ""}${node.children && !isArtist ? ` · ${tracks.length} ${_("titres")}` : ""}${total ? ` · ${fmt(total)}` : ""}</p>
           <div class="dact"><button class="pbtn" data-d="play"><ha-icon icon="mdi:play"></ha-icon>${_("Lire")}</button><button class="ibtn" data-d="shuffle" title="${_("Lecture aléatoire")}"><ha-icon icon="mdi:shuffle-variant"></ha-icon></button><button class="ibtn" data-d="radio" title="${_("Radio (titres similaires)")}"><ha-icon icon="mdi:radio-tower"></ha-icon></button><button class="ibtn" data-d="more" title="${_("Plus d'options")}"><ha-icon icon="mdi:dots-horizontal"></ha-icon></button></div></div></div>
         ${list}</div>`;
     }
@@ -1457,9 +1408,9 @@
         const s = h.states[id], a = s.attributes, active = id === this._player, grouped = members.includes(id) && !active;
         const vol = Math.round((a.volume_level || 0) * 100);
         const pic = a.entity_picture_local || a.entity_picture;
-        return `<div class="spk${active ? " active" : ""}${s.state === "playing" ? " playing" : ""}" data-id="${id}">
-          <button class="spk-main" data-s="select"><span class="spk-ic">${pic ? `<img src="${esc(pic)}" alt="">` : `<ha-icon icon="${a.icon || "mdi:speaker"}"></ha-icon>`}${s.state === "playing" ? `<span class="eq on mini"><i></i><i></i><i></i></span>` : ""}</span>
-            <span class="qt"><b>${esc(a.friendly_name || id)}</b><small>${s.state === "playing" ? esc([a.media_title, a.media_artist].filter(Boolean).join(" · ")) : { idle: _("Disponible"), off: _("Éteinte"), paused: _("En pause") }[s.state] || s.state}</small></span>
+        return `<div class="spk${active ? " active" : ""}${s.state === "playing" ? " playing" : ""}" data-id="${esc(id)}">
+          <button class="spk-main" data-s="select"><span class="spk-ic">${pic ? `<img src="${esc(pic)}" alt="">` : `<ha-icon icon="${esc(a.icon || "mdi:speaker")}"></ha-icon>`}${s.state === "playing" ? `<span class="eq on mini"><i></i><i></i><i></i></span>` : ""}</span>
+            <span class="qt"><b>${esc(a.friendly_name || id)}</b><small>${s.state === "playing" ? esc([a.media_title, a.media_artist].filter(Boolean).join(" · ")) : esc({ idle: _("Disponible"), off: _("Éteinte"), paused: _("En pause") }[s.state] || s.state)}</small></span>
             ${active ? `<span class="badge">${_("Actif")}</span>` : ""}</button>
           <div class="spk-ctl"><ha-icon icon="mdi:volume-medium"></ha-icon><input type="range" min="0" max="100" value="${vol}" data-s="vol" style="--v:${vol}%">
           ${!active ? `<button class="mini-btn${grouped ? " on" : ""}" data-s="group" title="${grouped ? _("Retirer du groupe") : _("Écouter aussi ici")}"><ha-icon icon="${grouped ? "mdi:link-variant-off" : "mdi:link-variant-plus"}"></ha-icon></button><button class="mini-btn" data-s="transfer" title="${_("Transférer la lecture ici")}"><ha-icon icon="mdi:swap-horizontal"></ha-icon></button>` : ""}</div></div>`;
@@ -1937,7 +1888,7 @@
           { name: "show_players", selector: { boolean: {} } },
           { name: "players", selector: { entity: { multiple: true, filter: { domain: "media_player", integration: "music_assistant" } } } },
         ] },
-        { type: "expandable", name: "", title: _("Serveur Music Assistant séparé (hors add-on)"), icon: "mdi:link-variant", schema: [
+        { type: "expandable", name: "", title: _("Connexion directe à Music Assistant (facultatif)"), icon: "mdi:link-variant", schema: [
           { name: "ma_url", selector: { text: { type: "url" } } },
           { name: "ma_token", selector: { text: { type: "password" } } },
         ] },
@@ -1954,9 +1905,9 @@
         mini_prev: _("Bouton Précédent"), mini_volume: _("Réglage du volume"),
       };
       const H = {
-        ma_url: _("Inutile avec l'add-on Music Assistant : la carte s'y connecte automatiquement via Home Assistant. À renseigner seulement pour un serveur séparé."),
-        ma_token: _("Music Assistant → Paramètres → Profil → Jetons d'accès (serveur séparé uniquement)."),
-        ma_image_url: _("Inutile avec l'add-on Music Assistant (les pochettes passent automatiquement par Home Assistant). Sinon : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur."),
+        ma_url: _("Pour la file d'attente complète et Découvrir : l'adresse de votre serveur Music Assistant (en HTTPS si Home Assistant est ouvert en HTTPS)."),
+        ma_token: _("Music Assistant → Paramètres → Profil → Jetons d'accès."),
+        ma_image_url: _("Pour les pochettes de la bibliothèque quand Home Assistant est ouvert en HTTPS : l'adresse HTTPS de votre serveur Music Assistant, joignable par le navigateur."),
         players: _("Laissez vide pour proposer toutes les enceintes Music Assistant."),
         discover_rows: _("Dans l'ordre voulu. Les lignes des services (podcasts, Spotify, Tidal…) se choisissent aussi en tapant leur identifiant."),
         search_mode: _("« Sur Entrée » n'interroge Music Assistant (et Spotify…) qu'une fois la saisie terminée : utile si un service limite le nombre de requêtes."),

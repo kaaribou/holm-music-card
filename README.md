@@ -36,7 +36,15 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 ![Vue mini](docs/images/mini.png)
 
 
-### 🆕 Nouveautés de la 1.6.1
+### 🆕 Nouveautés de la 1.7.0
+
+- 🔒 **Sécurité et conformité HACS** (relecture pour l'entrée dans HACS par défaut) :
+  - la carte **ne crée plus de session « ingress »** pour se connecter d'elle-même à l'add-on Music Assistant. Tout passe par l'**intégration Music Assistant** de Home Assistant, plus la **connexion directe facultative** (`ma_url` + `ma_token`) pour la file complète et Découvrir, et `ma_image_url` pour les pochettes de la bibliothèque en HTTPS. Voir [File d'attente complète](#file-dattente-complète-connexion-directe) et [Pochettes](#pochettes) ;
+  - l'icône et l'état des enceintes et l'année des albums sont échappés ;
+  - une recherche comme « rock & roll » s'affiche correctement dans « Aucun résultat ».
+- ⚠️ **Avec l'add-on, si vous utilisiez la file complète, Découvrir ou les pochettes automatiques** : renseignez la connexion directe dans l'éditeur (voir ci-dessous). La lecture en cours, sa pochette, la bibliothèque, la recherche, les enceintes et la file courte (titre en cours et suivant) marchent sans rien régler.
+
+### Nouveautés de la 1.6.1
 
 - 🎨 **Couleur d'accent toujours lisible** ([#9](https://github.com/kaaribou/holm-music-card/issues/9), merci à [@kurtenweb](https://github.com/kurtenweb)) : une pochette noire, blanche ou grise ne donne plus un bouton gris foncé illisible ; la carte garde alors votre **couleur d'accent**. Une pochette très sombre donne une couleur éclaircie, et l'icône posée sur le bouton (lecture, pastilles) passe en **sombre ou blanc** selon ce qui se lit le mieux. Voir [Couleurs](#couleurs).
 - Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
@@ -133,8 +141,8 @@ Ajoutez la carte **HOLM Musique** depuis le sélecteur de cartes, choisissez vot
 | `discover_rows` | Lignes de **Découvrir**, dans l'ordre (voir [Découvrir](#découvrir)) | celles de Music Assistant |
 | `show_players` | Onglet **Enceintes** | `true` |
 | `players` | Lecteurs proposés (vide = tous ceux de Music Assistant) | tous |
-| `ma_url` / `ma_token` | Serveur Music Assistant séparé uniquement (inutile avec l'add-on) | — |
-| `ma_image_url` | Adresse HTTPS des images, si Music Assistant n'est pas l'add-on (voir [Pochettes](#pochettes)) | — |
+| `ma_url` / `ma_token` | Connexion directe facultative à Music Assistant : file complète et Découvrir (voir [File d'attente complète](#file-dattente-complète-connexion-directe)) | — |
+| `ma_image_url` | Adresse HTTPS des pochettes de Music Assistant, pour la bibliothèque quand Home Assistant est ouvert en HTTPS (voir [Pochettes](#pochettes)) | — |
 | `shelf_layout` | Rangées de l'Accueil, de Découvrir et des résultats : `row` (horizontales) ou `grid` (grille de 2 lignes, puis « Tout voir »), voir [Les rangées](#les-rangées) | `row` |
 | `search_mode` | Lancement de la recherche : `auto` (pendant la saisie) ou `manual` (sur Entrée ou le bouton Rechercher), voir [La recherche](#la-recherche) | `auto` |
 
@@ -215,16 +223,23 @@ discover_rows: [recently_played, forgotten_albums, random_albums, smart_playlist
 
 Les lignes d'un service ont leur propre identifiant : tapez-le dans le champ de l'éditeur.
 
-> ℹ️ Découvrir utilise la **connexion directe** à Music Assistant : automatique avec l'add-on, sinon renseignez **Serveur Music Assistant séparé** (voir ci-dessous). Sans connexion, la rubrique l'indique. Si vous l'aviez déjà réglée, ajoutez *Découvrir* dans **Rubriques de la bibliothèque** pour la voir apparaître.
+> ℹ️ Découvrir utilise la **connexion directe** à Music Assistant : renseignez **Connexion directe à Music Assistant** dans l'éditeur (voir ci-dessous). Sans connexion, la rubrique l'indique. Si vous l'aviez déjà réglée, ajoutez *Découvrir* dans **Rubriques de la bibliothèque** pour la voir apparaître.
 
 ---
 
 ## File d'attente complète (connexion directe)
 
-- **Avec l'add-on Music Assistant** (Home Assistant OS / Supervised) : **rien à faire**. La carte se connecte automatiquement à Music Assistant **via Home Assistant** : file complète (déplacer, lire ensuite, supprimer, vider, enregistrer comme playlist), en HTTPS comme depuis l'extérieur.
-- **Serveur Music Assistant séparé** (Docker, autre machine) : renseignez dans **Serveur Music Assistant séparé** l'adresse du serveur (`http://192.168.1.10:8095`) et un **jeton d'accès** créé dans Music Assistant. Sans cela, la file montre le titre en cours et le suivant.
+Sans réglage, la carte passe par l'**intégration Music Assistant** de Home Assistant : la file montre le **titre en cours et le suivant**.
 
-> 🔒 Le jeton est stocké dans la configuration du tableau de bord : ne le renseignez que sur un dashboard réservé à votre foyer. Une adresse `http://` ne fonctionne pas si Home Assistant est ouvert en HTTPS.
+Pour la **file complète** (déplacer, lire ensuite, supprimer, vider, enregistrer comme playlist) et **Découvrir**, la carte peut se connecter directement à Music Assistant, add-on ou serveur séparé :
+
+- dans l'éditeur, ouvrez **Connexion directe à Music Assistant (facultatif)** ;
+- **Adresse** (`ma_url`) : celle de votre serveur Music Assistant, par exemple `http://192.168.1.10:8095` ;
+- **Jeton** (`ma_token`) : créé dans Music Assistant → Paramètres → Profil → Jetons d'accès.
+
+> 🔒 Le jeton est stocké dans la configuration du tableau de bord : ne le renseignez que sur un dashboard réservé à votre foyer.
+>
+> ⚠️ Si Home Assistant est ouvert en **HTTPS** (accès extérieur, Nabu Casa…), le navigateur refuse une adresse `http://` : il faut une adresse **HTTPS** de Music Assistant (proxy inverse, par exemple). Sinon, la carte garde la file courte.
 
 ---
 
@@ -232,8 +247,8 @@ Les lignes d'un service ont leur propre identifiant : tapez-le dans le champ de 
 
 Music Assistant fournit les pochettes depuis son propre serveur (par exemple `http://192.168.1.10:8095/imageproxy/…`). Un navigateur ne peut pas les afficher quand Home Assistant est ouvert en **HTTPS** ou **depuis l'extérieur**.
 
-- **Avec l'add-on Music Assistant** (Home Assistant OS / Supervised) : rien à faire, la carte fait passer automatiquement les images par Home Assistant (ingress de l'add-on).
-- **Serveur Music Assistant séparé** (Docker, autre machine) : renseignez dans **Pochettes (avancé)** l'adresse HTTPS de votre serveur Music Assistant joignable par le navigateur (`ma_image_url`).
+- **Pochette du titre en cours** (lecture, vue mini, enceintes) : rien à faire, elle passe par Home Assistant.
+- **Pochettes de la bibliothèque, de la recherche et de la file complète** : elles viennent du serveur Music Assistant. En HTTP sur le réseau local, elles s'affichent telles quelles. En **HTTPS**, renseignez dans **Pochettes (avancé)** l'adresse HTTPS de votre serveur Music Assistant joignable par le navigateur (`ma_image_url`). Les pochettes déjà en HTTPS chez le service (Spotify, fanart.tv…) s'affichent toujours.
 
 ## Couleurs
 
@@ -303,12 +318,12 @@ players: [media_player.salon, media_player.cuisine, media_player.bureau]
 | Problème | Solution |
 |---|---|
 | Aucun lecteur proposé dans l'éditeur | L'intégration **Music Assistant** doit être installée dans Home Assistant ; seuls ses lecteurs sont proposés. |
-| La file ne montre que 2 titres | Avec l'add-on : rechargez la page. Serveur séparé : renseignez l'adresse et le jeton Music Assistant. |
+| La file ne montre que 2 titres | Renseignez la connexion directe (adresse et jeton Music Assistant) ; en HTTPS, l'adresse doit être en HTTPS. |
 | Taper dans la recherche de la bibliothèque ne fait rien | Corrigé en 1.3.1 : mettez la carte à jour et rechargez la page (Ctrl + F5). Avec `search_mode: manual`, appuyez sur Entrée ou sur la flèche. |
 | Spotify (ou un autre service) fait patienter, « rate limit » dans les journaux de Music Assistant | Passez **Lancement de la recherche** sur *Sur Entrée ou le bouton Rechercher* (`search_mode: manual`) : une seule requête par recherche. |
 | La bibliothèque est vide | Vérifiez que Music Assistant a bien synchronisé vos services (dans l'interface de Music Assistant). |
 | Le favori ne fonctionne pas | Le titre doit venir d'un service qui accepte les favoris ; avec la connexion directe, l'ajout passe par Music Assistant. |
-| Pas de pochettes (carrés vides) | Avec l'add-on : rechargez la page. Sans l'add-on : renseignez `ma_image_url` (voir [Pochettes](#pochettes)). |
+| Pas de pochettes dans la bibliothèque (carrés vides) | Home Assistant est ouvert en HTTPS : renseignez `ma_image_url` (voir [Pochettes](#pochettes)). |
 | La carte n'est pas dans ma langue | Réglez `language` dans la carte, ou ouvrez une issue pour proposer une traduction. |
 | La nouvelle version ne s'affiche pas | Videz le cache (Ctrl + F5, ou « Recharger les ressources » dans l'application mobile). |
 
