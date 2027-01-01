@@ -36,7 +36,12 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 ![Vue mini](docs/images/mini.png)
 
 
-### 🆕 Nouveautés de la 1.6.0
+### 🆕 Nouveautés de la 1.6.1
+
+- 🎨 **Couleur d'accent toujours lisible** ([#9](https://github.com/kaaribou/holm-music-card/issues/9), merci à [@kurtenweb](https://github.com/kurtenweb)) : une pochette noire, blanche ou grise ne donne plus un bouton gris foncé illisible ; la carte garde alors votre **couleur d'accent**. Une pochette très sombre donne une couleur éclaircie, et l'icône posée sur le bouton (lecture, pastilles) passe en **sombre ou blanc** selon ce qui se lit le mieux. Voir [Couleurs](#couleurs).
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.6.0
 
 - ↔️ **Naviguer dans les rangées** de l'Accueil et de Découvrir ([#8](https://github.com/kaaribou/holm-music-card/issues/8), idée de LoloHD) : petites **flèches ‹ ›**, **glisser à la souris** sur ordinateur (au doigt, rien ne change), et **« Tout voir »** pour ouvrir une rangée entière en grille verticale. Option **Rangées** (`shelf_layout: grid`) pour tout afficher en grille. Voir [Les rangées](#les-rangées).
 
@@ -72,6 +77,7 @@ HOLM Music Card exploite **toutes les possibilités de [Music Assistant](https:/
 - [Découvrir](#découvrir)
 - [File d'attente complète (connexion directe)](#file-dattente-complète-connexion-directe)
 - [Pochettes](#pochettes)
+- [Couleurs](#couleurs)
 - [Utilisation avec HOLM Navbar Card](#utilisation-avec-holm-navbar-card)
 - [Exemples YAML](#exemples-yaml)
 - [FAQ / dépannage](#faq--dépannage)
@@ -228,6 +234,25 @@ Music Assistant fournit les pochettes depuis son propre serveur (par exemple `ht
 
 - **Avec l'add-on Music Assistant** (Home Assistant OS / Supervised) : rien à faire, la carte fait passer automatiquement les images par Home Assistant (ingress de l'add-on).
 - **Serveur Music Assistant séparé** (Docker, autre machine) : renseignez dans **Pochettes (avancé)** l'adresse HTTPS de votre serveur Music Assistant joignable par le navigateur (`ma_image_url`).
+
+## Couleurs
+
+Avec **Couleurs tirées de la pochette** (`dynamic_color`, activé par défaut), la carte prend deux couleurs dans la pochette du titre en cours :
+
+- la **teinte du fond** : le dégradé derrière le lecteur, la couleur moyenne de la pochette ;
+- la **couleur d'accent** : le bouton lecture, la barre de progression, l'artiste, les pastilles actives (rubrique choisie, badge, bouton « Lire » des fiches, paroles) ; c'est la couleur la plus vive de la pochette.
+
+Pour que l'accent reste lisible sur le fond sombre du lecteur :
+
+- une pochette **sans vraie couleur** (noire, blanche, grise) garde la **couleur d'accent de la carte** (`accent`, `#26c6da` par défaut, réglable dans l'éditeur) ;
+- une couleur **trop sombre ou trop claire** est ramenée à une luminosité moyenne (un rouge bordeaux devient un rouge franc) ;
+- l'**icône sur l'accent** (▶ du bouton lecture, texte des pastilles) est **sombre ou blanche**, selon celle qui contraste le mieux.
+
+Sans couleurs dynamiques, la carte utilise partout la couleur d'accent, avec la même règle pour l'icône.
+
+![Couleurs d'accent selon la pochette](docs/images/contraste.png)
+
+*De haut en bas : pochette noire (accent de la carte), orange (accent tiré de la pochette, icône sombre), rouge foncé (rouge éclairci, icône blanche), blanche (accent de la carte).*
 
 ---
 

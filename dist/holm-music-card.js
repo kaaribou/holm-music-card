@@ -244,7 +244,7 @@
     if (o.selector && o.selector.select && o.name !== "language") o.selector = { ...o.selector, select: { ...o.selector.select, options: (o.selector.select.options || []).map((op) => (typeof op === "string" ? op : { ...op, label: _(op.label) })) } };
     if (o.name === "language" && o.selector && o.selector.select) o.selector = { ...o.selector, select: { ...o.selector.select, options: o.selector.select.options.map((op) => (op.value ? op : { ...op, label: _("Automatique (profil)") })) } };
     return o; });
-  const VERSION = "1.6.0";
+  const VERSION = "1.6.1";
   const TYPES = {
     home: { label: _("Accueil"), icon: "mdi:home-variant-outline" },
     discover: { label: _("Découvrir"), icon: "mdi:compass-outline" },
@@ -472,6 +472,31 @@
     img.onerror = () => resolve(null);
     img.src = src;
   });
+
+  // ------------------------------------------------------------------
+  //  Contraste (#9) : accent toujours lisible sur le fond sombre du lecteur, icône adaptée au bouton
+  // ------------------------------------------------------------------
+  const rgb2hsl = ([r, g, b]) => {
+    r /= 255; g /= 255; b /= 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+    if (mx === mn) return [0, 0, l];
+    const d = mx - mn, s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn);
+    const h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, s, l];
+  };
+  const hsl2rgb = ([h, s, l]) => {
+    const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l);
+    const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    return [f(0), f(8), f(4)].map((v) => Math.round(v * 255));
+  };
+  const lumW = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const contrast = (a, b) => { const x = lumW(a), y = lumW(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const hex2rgb = (h) => { const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(h || "").trim()); if (!m) return null; let x = m[1]; if (x.length === 3) x = x.split("").map((c) => c + c).join(""); const n = parseInt(x, 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+  const DARK_ON = [11, 16, 22];   // #0b1016
+  // accent lisible : luminosité ramenée entre 55 % et 80 %, saturation suffisante pour rester une couleur
+  const readable = (c) => { const [h, s, l] = rgb2hsl(c); return hsl2rgb([h, s < 0.08 ? s : Math.max(s, 0.45), Math.min(0.8, Math.max(0.55, l))]); };
+  // couleur de l'icône posée sur l'accent (bouton lecture, pastilles) : sombre ou blanche, la plus contrastée
+  const onColor = (c) => (contrast(c, DARK_ON) >= contrast(c, [255, 255, 255]) ? "#0b1016" : "#ffffff");
 
   // ------------------------------------------------------------------
   //  Carte
@@ -768,15 +793,17 @@
       if (!host) return;
       const base = this._config.accent || DEFAULTS.accent;
       host.style.setProperty("--art", pic ? `url("${pic}")` : "none");
-      if (!this._config.dynamic_color || !pic) { host.style.setProperty("--acc", base); return; }
+      // accent de la carte : l'icône posée dessus suit sa luminosité (#9)
+      const setBase = () => { host.style.setProperty("--acc", base); const rgb = hex2rgb(base); host.style.setProperty("--on-acc", rgb ? onColor(rgb) : "#0b1016"); };
+      if (!this._config.dynamic_color || !pic) return setBase();
       const c = await colorFor(pic);
-      if (!c) return host.style.setProperty("--acc", base);
-      const acc = c.acc || c.avg;
-      const [r, g, b] = acc;
-      const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-      const k = lum < 0.45 ? 1.45 : 1;
-      host.style.setProperty("--acc", `rgb(${Math.min(255, r * k) | 0},${Math.min(255, g * k) | 0},${Math.min(255, b * k) | 0})`);
+      if (!c) return setBase();
       host.style.setProperty("--tint", `rgb(${c.avg.join(",")})`);
+      // pochette sans vraie couleur (noir, blanc, gris) : on garde l'accent de la carte plutôt qu'un gris illisible (#9)
+      if (!c.acc) return setBase();
+      const acc = readable(c.acc);
+      host.style.setProperty("--acc", `rgb(${acc.join(",")})`);
+      host.style.setProperty("--on-acc", onColor(acc));
     }
     async _upNext() {
       const el = this.shadowRoot.getElementById("upnext");
@@ -1640,7 +1667,7 @@
       .sm ha-icon { --mdc-icon-size: 22px; }
       .md { width: 52px; height: 52px; }
       .md ha-icon { --mdc-icon-size: 34px; }
-      .play { width: 70px; height: 70px; background: var(--acc); color: #0b1016; box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 45%, transparent); transition: background .6s, box-shadow .6s, transform .15s; }
+      .play { width: 70px; height: 70px; background: var(--acc); color: var(--on-acc, #0b1016); box-shadow: 0 10px 30px color-mix(in srgb, var(--acc) 45%, transparent); transition: background .6s, box-shadow .6s, transform .15s; }
       .play ha-icon { --mdc-icon-size: 38px; }
       .vol { width: 100%; display: flex; align-items: center; gap: 8px; }
       .upnext { display: none; width: 100%; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06); text-align: left; margin-top: auto; }
@@ -1692,7 +1719,7 @@
       .chips::-webkit-scrollbar, .hscroll::-webkit-scrollbar { display: none; }
       .chip { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 12px; border-radius: 16px; background: rgba(255,255,255,.07); font-size: 12.5px; font-weight: 700; color: rgba(230,240,245,.8); transition: background .25s, color .25s; }
       .chip ha-icon { --mdc-icon-size: 16px; }
-      .chip.on { background: var(--acc); color: #0b1016; }
+      .chip.on { background: var(--acc); color: var(--on-acc, #0b1016); }
       .chip.sm { height: 28px; font-size: 12px; }
       .filters { display: flex; align-items: center; gap: 8px; padding-top: 8px; }
       .filters select { height: 28px; border-radius: 14px; border: 0; padding: 0 10px; background: rgba(255,255,255,.07); color: #fff; font: inherit; font-size: 12px; outline: 0; }
@@ -1718,7 +1745,7 @@
       .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
       .tile:hover .cover img { transform: scale(1.06); }
       .tile.round .cover { border-radius: 50%; }
-      .tplay { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: #0b1016; box-shadow: 0 6px 16px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px) scale(.8); transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
+      .tplay { position: absolute; right: 8px; bottom: 8px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--acc); color: var(--on-acc, #0b1016); box-shadow: 0 6px 16px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px) scale(.8); transition: opacity .25s, transform .3s cubic-bezier(.3,1.5,.5,1); }
       .tile:hover .tplay, .tile:focus-visible .tplay { opacity: 1; transform: none; }
       @media (hover: none) { .tplay { opacity: .95; transform: none; width: 30px; height: 30px; } .tplay ha-icon { --mdc-icon-size: 18px; } }
       .tile.round .tplay { display: none; }
@@ -1737,7 +1764,7 @@
       .dinfo h3 { margin: 2px 0; font-size: 20px; font-weight: 800; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
       .dinfo p { margin: 0 0 10px; font-size: 12.5px; color: rgba(230,240,245,.6); }
       .dact { display: flex; gap: 8px; align-items: center; }
-      .pbtn { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 16px 0 12px; border-radius: 19px; background: var(--acc); color: #0b1016; font-weight: 800; font-size: 13.5px; box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 35%, transparent); }
+      .pbtn { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 16px 0 12px; border-radius: 19px; background: var(--acc); color: var(--on-acc, #0b1016); font-weight: 800; font-size: 13.5px; box-shadow: 0 8px 20px color-mix(in srgb, var(--acc) 35%, transparent); }
       .ibtn { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.08); }
 
       /* enceintes */
@@ -1747,11 +1774,11 @@
       .spk-main { width: 100%; display: flex; align-items: center; gap: 10px; text-align: left; }
       .spk-ic { position: relative; flex: 0 0 42px; width: 42px; height: 42px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: rgba(255,255,255,.08); }
       .spk-ic img { width: 100%; height: 100%; object-fit: cover; }
-      .badge { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 10px; background: var(--acc); color: #0b1016; }
+      .badge { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 10px; background: var(--acc); color: var(--on-acc, #0b1016); }
       .spk-ctl { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 0 4px; color: rgba(230,240,245,.6); }
       .spk-ctl ha-icon { --mdc-icon-size: 18px; }
       .mini-btn { flex: 0 0 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: rgba(255,255,255,.08); color: rgba(230,240,245,.8); }
-      .mini-btn.on { background: var(--acc); color: #0b1016; }
+      .mini-btn.on { background: var(--acc); color: var(--on-acc, #0b1016); }
 
       /* états */
       .loading { display: flex; justify-content: center; gap: 6px; padding: 40px 0; }
@@ -1782,7 +1809,7 @@
       .np-r { display: flex; align-items: center; gap: 8px; }
       .ly-btn { width: 34px; height: 34px; border-radius: 12px; display: grid; place-items: center; background: rgba(255,255,255,.08); color: rgba(230,240,245,.8); transition: background .3s, color .3s; }
       .ly-btn ha-icon { --mdc-icon-size: 19px; }
-      .ly-btn.act { background: var(--acc); color: #0b1016; }
+      .ly-btn.act { background: var(--acc); color: var(--on-acc, #0b1016); }
       .lyr { display: none; }
       #p-now.lyon .art-wrap { display: none; }
       #p-now.lyon .lyr { display: block; flex: 1 1 0 !important; min-height: 0; width: 100%; overflow-y: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); animation: lyin .4s ease; }
@@ -1811,7 +1838,7 @@
       .m-txt small { font-size: 12px; color: var(--acc); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color .6s; }
       .m-btns { display: flex; align-items: center; gap: 0; }
       .m-btns button { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; transition: transform .15s, background .3s; }
-      .m-btns .m-play { width: 46px; height: 46px; margin: 0 2px; background: var(--acc); color: #0b1016; }
+      .m-btns .m-play { width: 46px; height: 46px; margin: 0 2px; background: var(--acc); color: var(--on-acc, #0b1016); }
       .m-btns .m-sm ha-icon { --mdc-icon-size: 22px; }
       .mini.vol-on #mvolb { background: color-mix(in srgb, var(--acc) 30%, transparent); }
       .m-vol { position: absolute; left: 76px; right: 190px; top: 50%; display: flex; align-items: center; gap: 8px; transform: translateY(-50%) scale(.96); opacity: 0; pointer-events: none; transition: opacity .25s, transform .3s cubic-bezier(.3,1.3,.5,1); }

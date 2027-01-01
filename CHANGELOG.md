@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+- **Couleur d'accent lisible** ([#9](https://github.com/kaaribou/holm-music-card/issues/9)) : une pochette sans vraie couleur (noire, blanche, grise) garde la couleur d'accent de la carte au lieu d'un gris foncé ; une couleur tirée de la pochette est ramenée à une luminosité lisible sur le fond sombre (55 à 80 %).
+- **Icône adaptée au bouton** : nouvelle variable `--on-acc` (sombre `#0b1016` ou blanc, selon le meilleur contraste WCAG) pour le bouton lecture, les pastilles actives, le badge, les boutons de la mini vue et des paroles.
+
 ## 1.6.0
 - **Naviguer dans les rangées** ([#8](https://github.com/kaaribou/holm-music-card/issues/8)) de l'Accueil, de Découvrir et des résultats : flèches ‹ › (une page, grisées en début / fin, masquées si la rangée tient), glisser à la souris (un clic ouvre toujours l'élément), **« Tout voir »** qui ouvre la rangée complète en grille verticale.
 - Option `shelf_layout` (« Rangées de l'accueil et de Découvrir ») : `row` (par défaut) ou `grid` (2 lignes de pochettes par rangée, puis « Tout voir »).

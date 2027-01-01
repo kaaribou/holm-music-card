@@ -38,7 +38,12 @@ HOLM Music Card uses **everything [Music Assistant](https://music-assistant.io/)
 
 *Screenshots in French — the card follows the language of your Home Assistant profile.*
 
-### 🆕 What's new in 1.6.0
+### 🆕 What's new in 1.6.1
+
+- 🎨 **Accent colour always readable** ([#9](https://github.com/kaaribou/holm-music-card/issues/9), thanks to [@kurtenweb](https://github.com/kurtenweb)): a black, white or grey cover no longer gives an unreadable dark-grey button; the card then keeps your **accent colour**. A very dark cover gives a lightened colour, and the icon on the button (play, chips) turns **dark or white**, whichever reads best. See [Colours](#colours).
+- Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.6.0
 
 - ↔️ **Browse the rows** of Home and Discover ([#8](https://github.com/kaaribou/holm-music-card/issues/8), idea by LoloHD): small **‹ › arrows**, **mouse drag** on desktop (by finger, nothing changes), and **"See all"** to open a whole row as a vertical grid. **Rows** option (`shelf_layout: grid`) to show everything as a grid. See [Rows](#rows).
 
@@ -214,6 +219,25 @@ Music Assistant serves artwork from its own server (for example `http://192.168.
 
 - **With the Music Assistant add-on** (Home Assistant OS / Supervised): nothing to do, the card routes images through Home Assistant automatically (add-on ingress).
 - **Separate Music Assistant server** (Docker, another machine): in **Artwork (advanced)**, enter the HTTPS address of your Music Assistant server reachable by the browser (`ma_image_url`).
+
+## Colours
+
+With **Colours from the artwork** (`dynamic_color`, on by default), the card takes two colours from the current track's artwork:
+
+- the **background tint**: the gradient behind the player, the average colour of the artwork;
+- the **accent colour**: the play button, the progress bar, the artist, the active chips (selected section, badge, "Play" button of item pages, lyrics); it is the most vivid colour of the artwork.
+
+To keep the accent readable on the player's dark background:
+
+- artwork **without a real colour** (black, white, grey) keeps the **card's accent colour** (`accent`, `#26c6da` by default, set in the editor);
+- a colour that is **too dark or too light** is brought back to a medium lightness (a burgundy becomes a clear red);
+- the **icon on the accent** (▶ of the play button, chip text) is **dark or white**, whichever contrasts best.
+
+Without dynamic colours, the card uses the accent colour everywhere, with the same rule for the icon.
+
+![Accent colours by artwork](docs/images/contraste.png)
+
+*Top to bottom: black artwork (card accent), orange (accent from the artwork, dark icon), dark red (lightened red, white icon), white (card accent).*
 
 ---
 
